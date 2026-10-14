@@ -5,7 +5,8 @@ import { chromium } from 'playwright-core';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-const extPath = new URL('../dist/extension', import.meta.url).pathname;
+import { fileURLToPath } from 'node:url';
+const extPath = fileURLToPath(new URL('../dist/extension/', import.meta.url));
 const ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'tosguard-')), {
   executablePath: process.env.CHROME_PATH,
   headless: true,

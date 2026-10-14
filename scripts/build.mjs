@@ -2,9 +2,10 @@
 import { build } from 'esbuild';
 import { cpSync, mkdirSync, rmSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { markdownToParagraphs } from '../src/core/text.js';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../', import.meta.url));
 const ext = `${root}dist/extension`;
 rmSync(`${root}dist`, { recursive: true, force: true });
 mkdirSync(ext, { recursive: true });
