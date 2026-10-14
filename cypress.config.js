@@ -11,9 +11,12 @@ export default defineConfig({
     specPattern: 'cypress/e2e/**/*.cy.js',
     supportFile: 'cypress/support/e2e.js',
   },
-  // Canlı LLM ile kayıt için: CYPRESS_LLM_API_KEY, CYPRESS_LLM_BASE_URL, CYPRESS_LLM_MODEL
+  // Gizli anahtar cy.env() ile, herkese açık yapılandırma Cypress.expose() ile okunur.
   env: {
-    LLM_BASE_URL: 'https://api.openai.com/v1',
-    LLM_MODEL: 'gpt-4.1-mini',
+    LLM_API_KEY: process.env.CYPRESS_LLM_API_KEY,
+  },
+  expose: {
+    LLM_BASE_URL: process.env.CYPRESS_LLM_BASE_URL || 'https://api.openai.com/v1',
+    LLM_MODEL: process.env.CYPRESS_LLM_MODEL || 'gpt-4.1-mini',
   },
 });

@@ -3,23 +3,26 @@ import { mockLLMResponse } from '../../demo/mock-llm.js';
 // Harness'ı açar. CYPRESS_LLM_API_KEY tanımlıysa GERÇEK LLM kullanılır (demo videosu için önerilen),
 // tanımlı değilse istekler sahte LLM'e yönlendirilir ve ekranda "MOCK LLM" etiketi görünür.
 Cypress.Commands.add('openHarness', (page) => {
-  const key = Cypress.env('LLM_API_KEY');
-  const llmCalls = [];
-  if (!key) {
-    cy.intercept('POST', 'https://llm.mock/v1/chat/completions', (req) => {
-      llmCalls.push(req.body);
-      req.reply(mockLLMResponse(req.body));
-    }).as('llm');
-  } else {
-    cy.intercept('POST', `${Cypress.env('LLM_BASE_URL')}/chat/completions`, (req) => {
-      llmCalls.push(req.body);
-    }).as('llm');
-  }
-  cy.wrap(llmCalls).as('llmCalls');
-  cy.visit(`/demo/harness.html?page=${encodeURIComponent(page)}`, {
-    onBeforeLoad(win) {
-      if (key) win.__TG_CFG__ = { baseURL: Cypress.env('LLM_BASE_URL'), model: Cypress.env('LLM_MODEL'), apiKey: key };
-    },
+  cy.env(['LLM_API_KEY']).then(({ LLM_API_KEY: key }) => {
+    const baseURL = Cypress.expose('LLM_BASE_URL');
+    const model = Cypress.expose('LLM_MODEL');
+    const llmCalls = [];
+    if (!key) {
+      cy.intercept('POST', 'https://llm.mock/v1/chat/completions', (req) => {
+        llmCalls.push(req.body);
+        req.reply(mockLLMResponse(req.body));
+      }).as('llm');
+    } else {
+      cy.intercept('POST', `${baseURL}/chat/completions`, (req) => {
+        llmCalls.push(req.body);
+      }).as('llm');
+    }
+    cy.wrap(llmCalls).as('llmCalls');
+    cy.visit(`/demo/harness.html?page=${encodeURIComponent(page)}`, {
+      onBeforeLoad(win) {
+        if (key) win.__TG_CFG__ = { baseURL, model, apiKey: key };
+      },
+    });
   });
   cy.get('[data-cy=analyze]').should('not.be.disabled');
 });
