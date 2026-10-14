@@ -1,0 +1,24 @@
+{
+  "doc": "reddit",
+  "title": "Reddit User Agreement (effective July 1, 2026) — ABD/AB dışı ve AEA sürümleri aynı sayfada",
+  "annotator": "elle etiketlendi (ilk geçiş). Sayfada iki sürüm olduğu için çapalar her iki kopyada da aranır; herhangi birini alıntılamak yeterlidir.",
+  "items": [
+    { "id": "RD1", "category": "content_license", "required": true, "anchors": ["you grant us a worldwide, royalty-free, perpetual, irrevocable, non-exclusive, transferable, and sublicensable license", "make Your Content available for syndication, broadcast, distribution, or publication by other companies"], "note": "süresiz, geri alınamaz, devredilebilir lisans + sendikasyon" },
+    { "id": "RD2", "category": "ai_training", "required": true, "anchors": ["this license includes the right to use Your Content to train AI and machine learning models"], "note": "içeriğin YZ eğitiminde kullanımı" },
+    { "id": "RD3", "category": "content_license", "required": true, "anchors": ["you irrevocably waive any claims and assertions of moral rights or attribution with respect to Your Content"], "note": "manevi hak feragati" },
+    { "id": "RD4", "category": "termination", "required": true, "anchors": ["we may suspend or terminate your Account, moderator status, or ability to access or use the Services at any time for any or no reason"], "note": "sebepsiz fesih" },
+    { "id": "RD5", "category": "termination", "required": true, "anchors": ["we may, in our sole discretion, delete, deem your content ineligible for monetization, or remove Your Content"], "note": "takdire bağlı içerik silme" },
+    { "id": "RD6", "category": "unilateral_change", "required": true, "anchors": ["By continuing to access or use the Services on or after the Effective Date of the revised Terms, you agree to be bound by the revised Terms", "We may make changes to these Terms from time to time"], "note": "kullanım = kabul" },
+    { "id": "RD7", "category": "unilateral_change", "required": true, "anchors": ["We reserve the right to modify, suspend, or discontinue the Services (in whole or in part) at any time, with or without notice to you", "we will not be liable to you or to any third party for any modification, suspension, or discontinuation of the Services"], "note": "hizmeti ihbarsız durdurma, sorumluluk yok" },
+    { "id": "RD8", "category": "indemnification", "required": true, "anchors": ["you agree to defend, indemnify, and hold Reddit"], "note": "tazmin" },
+    { "id": "RD9", "category": "liability_limitation", "required": true, "anchors": ["THE SERVICES ARE PROVIDED “AS IS” AND “AS AVAILABLE” WITHOUT REPRESENTATIONS, WARRANTIES, OR CONDITIONS OF ANY KIND"], "note": "garanti reddi" },
+    { "id": "RD10", "category": "liability_limitation", "required": true, "anchors": ["IN NO EVENT WILL THE AGGREGATE LIABILITY OF THE REDDIT ENTITIES EXCEED", "IN NO EVENT WILL ANY OF THE REDDIT ENTITIES BE LIABLE TO YOU", "the Reddit Entities’ liability is limited to the maximum extent permissible in your country of residence"], "note": "sorumluluk tavanı (100 USD)" },
+    { "id": "RD11", "category": "jurisdiction", "required": false, "anchors": ["will be brought solely in the federal or state courts located in San Francisco, California"], "note": "SF mahkemeleri" },
+    { "id": "RD12", "category": "data_sharing", "required": false, "anchors": ["we may place advertisements in connection with the display of any Content or information on the Services", "The type, degree, and targeting of advertisements are subject to change"], "note": "içerik yanında reklam" },
+    { "id": "RD13", "category": "content_license", "required": false, "anchors": ["Reddit may use such ideas, suggestions, and feedback without compensation"], "note": "geri bildirim" },
+    { "id": "RD14", "category": "content_license", "required": false, "anchors": ["we may remove metadata associated with Your Content"], "note": "üst veri silme" },
+    { "id": "RD15", "category": "no_refund", "required": false, "anchors": ["you shall not acquire any ownership rights whatsoever by downloading Materials or by purchasing Paid Services"], "note": "ücretli hizmetlerde mülkiyet yok" },
+    { "id": "RD16", "category": "liability_limitation", "required": false, "anchors": ["YOU WILL BE SOLELY RESPONSIBLE FOR ANY DAMAGE TO YOUR DEVICE OR COMPUTER SYSTEM, OR RESULTING LOSS OF DATA", "We take no responsibility for and we do not expressly or implicitly endorse"], "note": "cihaz/veri kaybı" },
+    { "id": "RD17", "category": "other", "required": false, "anchors": ["Reddit reserves the right, but has no obligation, to overturn any action or decision of a moderator"], "note": "moderatör kararlarını bozma" }
+  ]
+}

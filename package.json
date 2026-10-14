@@ -1,0 +1,33 @@
+{
+  "name": "tos-guard",
+  "version": "1.0.0",
+  "description": "ToS Guard — kullanım koşulları risk raporu Chrome uzantısı",
+  "scripts": {
+    "gen": "node scripts/gen-validator.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "serve": "node scripts/serve.mjs 8787",
+    "mock-llm": "node scripts/mock-llm-server.mjs 8788",
+    "e2e": "node scripts/build.mjs && node scripts/e2e.mjs",
+    "demo:record": "node scripts/build.mjs && node scripts/e2e.mjs cypress/e2e/demo.cy.js",
+    "eval:rules": "node eval/run-eval.mjs --system rules",
+    "eval:llm": "node eval/run-eval.mjs --system llm",
+    "eval:llm:inject": "node eval/run-eval.mjs --system llm --inject",
+    "eval:llm:ablation": "node eval/run-eval.mjs --system llm --inject --no-sanitize"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@page-agent/page-controller": "^1.12.4",
+    "ajv": "^8.20.0"
+  },
+  "devDependencies": {
+    "cypress": "^16.1.1",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.64.0"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

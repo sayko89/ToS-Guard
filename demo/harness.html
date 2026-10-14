@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>ToS Guard — Demo Harness</title>
+    <link rel="stylesheet" href="../dist/extension/panel.css" />
+    <style>
+      html, body { height: 100%; }
+      body { display: grid; grid-template-columns: 1fr 440px; grid-template-rows: auto 1fr; }
+      .bar { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; padding: 6px 12px; background: #1d1f24; color: #eee; font: 12.5px system-ui; }
+      .bar select, .bar input { font: inherit; }
+      .bar .mode { padding: 1px 8px; border-radius: 999px; font-weight: 700; }
+      .mode.mock { background: #ffd43b; color: #111; } .mode.live { background: #51cf66; color: #111; }
+      #site { width: 100%; height: 100%; border: 0; border-right: 1px solid var(--line); background: #fff; }
+      #panel { overflow: auto; height: 100%; }
+      #cfg { display: none; gap: 6px; } #cfg.open { display: flex; }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <strong>ToS Guard demo</strong>
+      <label>Sayfa: <select id="page" data-cy="page-select"></select></label>
+      <span id="mode" class="mode" data-cy="llm-mode"></span>
+      <span id="cfg"><input id="cBase" placeholder="baseURL" size="28" /><input id="cModel" placeholder="model" size="14" /><input id="cKey" type="password" placeholder="API anahtarı" size="14" /><button id="cSave">Uygula</button></span>
+    </div>
+    <iframe id="site" title="İncelenen sayfa" data-cy="site"></iframe>
+    <div id="panel"><div id="app"></div></div>
+    <script src="../dist/demo/harness.js"></script>
+  </body>
+</html>

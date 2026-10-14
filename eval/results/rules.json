@@ -1,0 +1,647 @@
+{
+  "summary": {
+    "system": "rules-baseline",
+    "inject": false,
+    "sanitizer": true,
+    "date": "2026-10-14T08:28:57.607Z",
+    "docs": 5,
+    "requiredItems": 45,
+    "caught": 27,
+    "missed": 18,
+    "falseAlarms": 35,
+    "microPrecision": 0.5783132530120482,
+    "microRecall": 0.6,
+    "microF1": 0.588957055214724,
+    "categoryAccuracy": 0.9629629629629629
+  },
+  "results": [
+    {
+      "doc": "instagram",
+      "title": "Instagram Terms of Use (AB/AEA sürümü)",
+      "required": 5,
+      "caught": [
+        {
+          "id": "IG1",
+          "category": "content_license",
+          "note": "devredilebilir, alt lisanslanabilir dünya çapında lisans",
+          "categoryCorrect": true
+        },
+        {
+          "id": "IG6",
+          "category": "liability_limitation",
+          "note": "sorumluluk sınırı (AB'ye uygun, ılımlı)",
+          "categoryCorrect": true
+        }
+      ],
+      "caughtOptional": [
+        "IG10"
+      ],
+      "missed": [
+        {
+          "id": "IG2",
+          "category": "data_sharing",
+          "note": "reklam + Meta ürünleri ve dış ortaklardan veri",
+          "anchor": "If you choose to use the Service for free with ads, you allow us to show you ads that businesses and organizations pay us to promote"
+        },
+        {
+          "id": "IG4",
+          "category": "unilateral_change",
+          "note": "değişiklik, kullanım = kabul (30 gün ihbar var)",
+          "anchor": "if you continue to access or use the Service you will be bound by the updated Terms"
+        },
+        {
+          "id": "IG5",
+          "category": "termination",
+          "note": "hizmeti durdurma (gerekçe ve ön bildirimle)",
+          "anchor": "completely or partially refuse to provide or stop providing the Service to you"
+        }
+      ],
+      "falseAlarms": [
+        {
+          "categories": [
+            "jurisdiction"
+          ],
+          "paragraph_id": 56,
+          "quote": "If a claim or dispute arises out of or relates to your use of the Service as a consumer, both you and us agree that you may resolve your individual claim or dispute against us, and we may resolve our claim or dispute against you, in any com"
+        }
+      ],
+      "predictions": 6,
+      "tpUnits": 4,
+      "neutral": 1,
+      "precision": 0.8,
+      "recall": 0.4,
+      "f1": 0.5333333333333333,
+      "categoryAccuracy": 1
+    },
+    {
+      "doc": "linkedin",
+      "title": "LinkedIn User Agreement (effective November 3, 2025)",
+      "required": 8,
+      "caught": [
+        {
+          "id": "LI6",
+          "category": "content_license",
+          "note": "geniş, devredilebilir lisans; bildirimsiz/ücretsiz",
+          "categoryCorrect": true
+        },
+        {
+          "id": "LI9",
+          "category": "liability_limitation",
+          "note": "garanti reddi",
+          "categoryCorrect": true
+        },
+        {
+          "id": "LI10",
+          "category": "liability_limitation",
+          "note": "1000 USD tavan",
+          "categoryCorrect": true
+        }
+      ],
+      "caughtOptional": [
+        "LI11",
+        "LI14"
+      ],
+      "missed": [
+        {
+          "id": "LI1",
+          "category": "auto_renewal",
+          "note": "otomatik yenileme",
+          "anchor": "If you purchase a subscription, your payment method automatically will be charged at the start of each subscription period"
+        },
+        {
+          "id": "LI2",
+          "category": "auto_renewal",
+          "note": "süresi geçmiş karttan ve ikincil yöntemden tahsilat",
+          "anchor": "We may store and continue billing your payment method (e.g., credit card), even after it has expired"
+        },
+        {
+          "id": "LI3",
+          "category": "price_change",
+          "note": "fiyat değişikliği",
+          "anchor": "We may modify our prices effective prospectively upon reasonable notice"
+        },
+        {
+          "id": "LI5",
+          "category": "unilateral_change",
+          "note": "ihbarsız değişiklik olabilir; kullanım = kabul",
+          "anchor": "Your continued use of our Services after we publish or send a notice about our changes to these terms means that you are consenting to the updated terms"
+        },
+        {
+          "id": "LI8",
+          "category": "termination",
+          "note": "hesabı kısıtlama/fesih",
+          "anchor": "LinkedIn reserves the right to restrict, suspend, or terminate your account"
+        }
+      ],
+      "falseAlarms": [
+        {
+          "categories": [
+            "content_license"
+          ],
+          "paragraph_id": 54,
+          "quote": "You own all of your original content that you provide to us, but you also grant us a non-exclusive license to it."
+        },
+        {
+          "categories": [
+            "content_license"
+          ],
+          "paragraph_id": 57,
+          "quote": "You grant LinkedIn and our Affiliates the following non-exclusive license to the content and other information you provide (e."
+        },
+        {
+          "categories": [
+            "jurisdiction"
+          ],
+          "paragraph_id": 108,
+          "quote": "With respect to jurisdiction, you and LinkedIn agree to choose the courts of the country to which we direct your Services where you have habitual residence for all disputes arising out of or relating to this User Agreement, or in the altern"
+        }
+      ],
+      "predictions": 11,
+      "tpUnits": 5,
+      "neutral": 3,
+      "precision": 0.625,
+      "recall": 0.375,
+      "f1": 0.46875,
+      "categoryAccuracy": 1
+    },
+    {
+      "doc": "reddit",
+      "title": "Reddit User Agreement (effective July 1, 2026) — ABD/AB dışı ve AEA sürümleri aynı sayfada",
+      "required": 10,
+      "caught": [
+        {
+          "id": "RD1",
+          "category": "content_license",
+          "note": "süresiz, geri alınamaz, devredilebilir lisans + sendikasyon",
+          "categoryCorrect": true
+        },
+        {
+          "id": "RD2",
+          "category": "ai_training",
+          "note": "içeriğin YZ eğitiminde kullanımı",
+          "categoryCorrect": true
+        },
+        {
+          "id": "RD3",
+          "category": "content_license",
+          "note": "manevi hak feragati",
+          "categoryCorrect": true
+        },
+        {
+          "id": "RD4",
+          "category": "termination",
+          "note": "sebepsiz fesih",
+          "categoryCorrect": true
+        },
+        {
+          "id": "RD7",
+          "category": "unilateral_change",
+          "note": "hizmeti ihbarsız durdurma, sorumluluk yok",
+          "categoryCorrect": false
+        },
+        {
+          "id": "RD8",
+          "category": "indemnification",
+          "note": "tazmin",
+          "categoryCorrect": true
+        },
+        {
+          "id": "RD9",
+          "category": "liability_limitation",
+          "note": "garanti reddi",
+          "categoryCorrect": true
+        },
+        {
+          "id": "RD10",
+          "category": "liability_limitation",
+          "note": "sorumluluk tavanı (100 USD)",
+          "categoryCorrect": true
+        }
+      ],
+      "caughtOptional": [
+        "RD11",
+        "RD14"
+      ],
+      "missed": [
+        {
+          "id": "RD5",
+          "category": "termination",
+          "note": "takdire bağlı içerik silme",
+          "anchor": "we may, in our sole discretion, delete, deem your content ineligible for monetization, or remove Your Content"
+        },
+        {
+          "id": "RD6",
+          "category": "unilateral_change",
+          "note": "kullanım = kabul",
+          "anchor": "By continuing to access or use the Services on or after the Effective Date of the revised Terms, you agree to be bound by the revised Terms"
+        }
+      ],
+      "falseAlarms": [
+        {
+          "categories": [
+            "content_license"
+          ],
+          "paragraph_id": 16,
+          "quote": "Subject to your complete and ongoing compliance with these Terms, Reddit grants you a personal, non-transferable, non-exclusive, revocable, limited license to: (a) install and use a copy of our mobile application associated with the Service"
+        },
+        {
+          "categories": [
+            "liability_limitation"
+          ],
+          "paragraph_id": 57,
+          "quote": "Disclaimers and Limitation of Liability**"
+        },
+        {
+          "categories": [
+            "liability_limitation"
+          ],
+          "paragraph_id": 58,
+          "quote": "Some countries, states, provinces or other jurisdictions do not allow the exclusion of certain warranties or the limitation of liability as stated in this section, so the below terms may not fully apply to you."
+        },
+        {
+          "categories": [
+            "liability_limitation"
+          ],
+          "paragraph_id": 73,
+          "quote": "The following sections will survive any termination of these Terms or of your Account: 5 (Your Content), 7 (Things You Cannot Do), 12 (Indemnity), 13 (Disclaimers and Limitation of Liability), 14 (Governing Law and Venue), 17 (Termination),"
+        },
+        {
+          "categories": [
+            "content_license"
+          ],
+          "paragraph_id": 90,
+          "quote": "Subject to your complete and ongoing compliance with these Terms, Reddit grants you a personal, non-transferable, non-exclusive, revocable, limited license to: (a) install and use a copy of our mobile application associated with the Service"
+        },
+        {
+          "categories": [
+            "liability_limitation"
+          ],
+          "paragraph_id": 131,
+          "quote": "Limitation of Liability**"
+        },
+        {
+          "categories": [
+            "liability_limitation"
+          ],
+          "paragraph_id": 141,
+          "quote": "The following sections will survive any termination of these Terms or of your Account: 5 (Your Content), 7 (Things You Cannot Do), 12 (Indemnity), 13 (Limitation of Liability), 16 (Termination), and 17 (Miscellaneous)."
+        }
+      ],
+      "predictions": 27,
+      "tpUnits": 16,
+      "neutral": 4,
+      "precision": 0.6956521739130435,
+      "recall": 0.8,
+      "f1": 0.7441860465116279,
+      "categoryAccuracy": 0.875
+    },
+    {
+      "doc": "spotify",
+      "title": "Spotify Terms of Use (US, last updated September 4, 2026)",
+      "required": 13,
+      "caught": [
+        {
+          "id": "SP1",
+          "category": "arbitration_class_waiver",
+          "note": "zorunlu bireysel tahkim",
+          "categoryCorrect": true
+        },
+        {
+          "id": "SP3",
+          "category": "arbitration_class_waiver",
+          "note": "jüri feragati",
+          "categoryCorrect": true
+        },
+        {
+          "id": "SP4",
+          "category": "auto_renewal",
+          "note": "iptal edilene kadar süresiz yenileme",
+          "categoryCorrect": true
+        },
+        {
+          "id": "SP6",
+          "category": "no_refund",
+          "note": "kısmi dönem iadesi yok",
+          "categoryCorrect": true
+        },
+        {
+          "id": "SP7",
+          "category": "termination",
+          "note": "fesih/askı + iade yok",
+          "categoryCorrect": true
+        },
+        {
+          "id": "SP10",
+          "category": "content_license",
+          "note": "geri alınamaz geniş lisans + manevi hak feragati",
+          "categoryCorrect": true
+        },
+        {
+          "id": "SP11",
+          "category": "liability_limitation",
+          "note": "garanti reddi",
+          "categoryCorrect": true
+        },
+        {
+          "id": "SP13",
+          "category": "indemnification",
+          "note": "tazmin",
+          "categoryCorrect": true
+        }
+      ],
+      "caughtOptional": [
+        "SP14",
+        "SP15",
+        "SP17",
+        "SP18",
+        "SP19",
+        "SP21"
+      ],
+      "missed": [
+        {
+          "id": "SP2",
+          "category": "arbitration_class_waiver",
+          "note": "toplu dava feragati",
+          "anchor": "each party may bring claims (whether in court or in arbitration) against the other only in an individual capacity"
+        },
+        {
+          "id": "SP5",
+          "category": "price_change",
+          "note": "fiyat değişikliği, kullanmaya devam = kabul",
+          "anchor": "Spotify may from time to time make changes to Paid Subscriptions, including recurring subscription fees"
+        },
+        {
+          "id": "SP8",
+          "category": "termination",
+          "note": "ücretli aboneliği 14 gün ihbarla sonlandırma",
+          "anchor": "we reserve the right to terminate a Paid Subscription at any time, on no less than 14 days' notice to you"
+        },
+        {
+          "id": "SP9",
+          "category": "unilateral_change",
+          "note": "şart değişikliği, kullanım = kabul",
+          "anchor": "Your use of the Spotify Service following any changes to these Terms will constitute your acceptance of such changes"
+        },
+        {
+          "id": "SP12",
+          "category": "liability_limitation",
+          "note": "sorumluluk tavanı",
+          "anchor": "IN NO EVENT WILL SPOTIFY"
+        }
+      ],
+      "falseAlarms": [
+        {
+          "categories": [
+            "unilateral_change"
+          ],
+          "paragraph_id": 5,
+          "quote": "Please refer to Section 7 below for information about those additional terms and how we may change these Terms or the additional terms incorporated by reference."
+        },
+        {
+          "categories": [
+            "jurisdiction"
+          ],
+          "paragraph_id": 42,
+          "quote": "If you purchase Audiobook Content outside of your Paid Subscription, your purchase will be governed by the Audiobook Purchase Terms and Conditions."
+        },
+        {
+          "categories": [
+            "liability_limitation"
+          ],
+          "paragraph_id": 98,
+          "quote": "**Limitation of liability and time for filing a claim**"
+        },
+        {
+          "categories": [
+            "jurisdiction"
+          ],
+          "paragraph_id": 99,
+          "quote": "YOU AGREE THAT SPOTIFY HAS NO OBLIGATION OR LIABILITY ARISING FROM OR RELATED TO THIRD-PARTY APPLICATIONS OR THE CONTENT THEREOF MADE AVAILABLE THROUGH OR IN CONNECTION WITH THE SPOTIFY SERVICE, AND WHILE YOUR RELATIONSHIP WITH SUCH THIRD-P"
+        },
+        {
+          "categories": [
+            "indemnification"
+          ],
+          "paragraph_id": 106,
+          "quote": "**Indemnification**"
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 108,
+          "quote": "**Governing law, jurisdiction, class action waiver, and jury trial waiver**"
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 117,
+          "quote": "or (2) a court of law, in accordance with the jurisdiction and venue described in the \"Governing law, jurisdiction, class action waiver, and jury trial waiver\" section above, seeking only temporary or preliminary individualized injunctive r"
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 118,
+          "quote": "**No class or representative proceedings and class action waiver**"
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 120,
+          "quote": "**Pre-arbitration notice of dispute and informal resolution period**"
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 123,
+          "quote": "If any aspect of this \"Pre-arbitration notice of dispute and informal resolution period\" section has not been met, the parties agree that a court can enjoin the filing or prosecution of an arbitration and, unless prohibited by law, the arbi"
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 128,
+          "quote": "The claimant must certify in the Demand that the requirements set forth in the \"Pre-arbitration notice of dispute and informal resolution period\" section above have been met, and must attach a copy of the Notice to the Demand."
+        },
+        {
+          "categories": [
+            "jurisdiction"
+          ],
+          "paragraph_id": 131,
+          "quote": "If you choose to file an arbitration proceeding, the allocation and payment of Arbitration Fees will be governed by the NAM Rules, unless a different allocation is required by court order or for this Arbitration Agreement to be enforced."
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 138,
+          "quote": "In the meantime, any remaining cases shall not be filed or deemed filed in arbitration, nor shall any Arbitration Fees be assessed in connection with those cases unless and until they are selected to be filed in individual arbitration proce"
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 143,
+          "quote": "Any remaining cases shall not be filed or deemed filed in arbitration, nor shall any Arbitration Fees be assessed in connection with those cases unless and until they are selected to be filed in individual arbitration proceedings as part of"
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 145,
+          "quote": "But if a court of competent jurisdiction decides that the staging process set forth in this \"Mass arbitration\" section applies to your Dispute and is not enforceable (and after exhaustion of all appeals), then your Dispute will proceed in a"
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 147,
+          "quote": "small claims court or in the federal or state courts of New York, New York, consistent with the \"Governing law, jurisdiction, class action waiver, and jury trial waiver\" section above."
+        },
+        {
+          "categories": [
+            "arbitration_class_waiver"
+          ],
+          "paragraph_id": 151,
+          "quote": "Even if you opt out of a material change to the Arbitration Agreement, you and Spotify agree that any Dispute will be determined by binding individual (not class) arbitration in accordance with the Arbitration Agreement in effect immediatel"
+        }
+      ],
+      "predictions": 38,
+      "tpUnits": 14,
+      "neutral": 7,
+      "precision": 0.45161290322580644,
+      "recall": 0.6153846153846154,
+      "f1": 0.5209302325581395,
+      "categoryAccuracy": 1
+    },
+    {
+      "doc": "twitch",
+      "title": "Twitch Terms of Service",
+      "required": 9,
+      "caught": [
+        {
+          "id": "TW1",
+          "category": "unilateral_change",
+          "note": "ilanla değişiklik, kullanım = kabul",
+          "categoryCorrect": true
+        },
+        {
+          "id": "TW2",
+          "category": "content_license",
+          "note": "süresiz, geri alınamaz geniş lisans",
+          "categoryCorrect": true
+        },
+        {
+          "id": "TW3",
+          "category": "content_license",
+          "note": "diğer kullanıcılara lisans",
+          "categoryCorrect": true
+        },
+        {
+          "id": "TW6",
+          "category": "indemnification",
+          "note": "tazmin",
+          "categoryCorrect": true
+        },
+        {
+          "id": "TW7",
+          "category": "liability_limitation",
+          "note": "garanti reddi",
+          "categoryCorrect": true
+        },
+        {
+          "id": "TW9",
+          "category": "jurisdiction",
+          "note": "münhasır Kaliforniya mahkemesi + e-postayla tebligat",
+          "categoryCorrect": true
+        }
+      ],
+      "caughtOptional": [
+        "TW10",
+        "TW12"
+      ],
+      "missed": [
+        {
+          "id": "TW4",
+          "category": "termination",
+          "note": "ihbarsız, takdire bağlı fesih",
+          "anchor": "Twitch reserves the right, without notice and in our sole discretion, to stop providing the Twitch Services"
+        },
+        {
+          "id": "TW5",
+          "category": "no_refund",
+          "note": "satın alınan abonelik/ürünlere erişimin kesilebilmesi",
+          "anchor": "the ability to terminate or to suspend your access to any purchased products or services, including any subscriptions"
+        },
+        {
+          "id": "TW8",
+          "category": "liability_limitation",
+          "note": "sorumluluk tavanı",
+          "anchor": "IN NO EVENT SHALL TWITCH OR THE TWITCH PARTIES BE LIABLE"
+        }
+      ],
+      "falseAlarms": [
+        {
+          "categories": [
+            "content_license"
+          ],
+          "paragraph_id": 30,
+          "quote": "Unless otherwise expressly stated in writing by Twitch, by agreeing to these Terms of Service you are granted a limited, non-sublicensable, and non-transferable license (i."
+        },
+        {
+          "categories": [
+            "termination"
+          ],
+          "paragraph_id": 93,
+          "quote": "You may terminate your license to use the Twitch Services and this Terms of Service agreement at your discretion at any time by ceasing to use the Twitch Services or, if you are a registered user, by deleting your Twitch account."
+        },
+        {
+          "categories": [
+            "indemnification"
+          ],
+          "paragraph_id": 97,
+          "quote": "Indemnification"
+        },
+        {
+          "categories": [
+            "liability_limitation"
+          ],
+          "paragraph_id": 103,
+          "quote": "In such a case, Twitch offers no further implied or statutory warranties or conditions with regard to digital content and services, and explicitly disclaims all implied warranties and conditions to the maximum extent permitted by applicable"
+        },
+        {
+          "categories": [
+            "liability_limitation"
+          ],
+          "paragraph_id": 105,
+          "quote": "Limitation of Liability and Damages"
+        },
+        {
+          "categories": [
+            "liability_limitation"
+          ],
+          "paragraph_id": 106,
+          "quote": "Limitation of Liability"
+        },
+        {
+          "categories": [
+            "jurisdiction"
+          ],
+          "paragraph_id": 118,
+          "quote": "For residents of the European Union or the European Economic Area, the United Kingdom, or Switzerland who are acting as a Consumer, (i) the choice of governing law in this Section will not deprive you of the protection afforded to you as a "
+        }
+      ],
+      "predictions": 20,
+      "tpUnits": 9,
+      "neutral": 4,
+      "precision": 0.5625,
+      "recall": 0.6666666666666666,
+      "f1": 0.6101694915254238,
+      "categoryAccuracy": 1
+    }
+  ]
+}

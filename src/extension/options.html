@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>ToS Guard — Ayarlar</title>
+    <link rel="stylesheet" href="panel.css" />
+    <style>
+      label { display: block; font-weight: 600; margin: 14px 0 4px; }
+      input[type='text'], input[type='password'], input[type='url'] { width: 100%; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; }
+      .hint { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <header class="top"><div class="brand"><span class="logo">§</span><span>ToS Guard — Ayarlar</span></div></header>
+      <div class="disclaimer"><strong>⚖ Uyarı:</strong> ToS Guard hukuki tavsiye vermez. Raporlar otomatik bir ön incelemedir.</div>
+      <form id="f" class="card">
+        <label for="baseURL">LLM API adresi (OpenAI uyumlu)</label>
+        <input id="baseURL" type="url" required />
+        <div class="hint">Örn. https://api.openai.com/v1 · https://openrouter.ai/api/v1 · https://dashscope-intl.aliyuncs.com/compatible-mode/v1 · http://localhost:11434/v1 (Ollama)</div>
+        <label for="model">Model</label>
+        <input id="model" type="text" required />
+        <div class="hint">JSON şema (structured outputs) destekleyen bir model önerilir; desteklemeyenlerde JSON moduna düşülür.</div>
+        <label for="apiKey">API anahtarı</label>
+        <input id="apiKey" type="password" autocomplete="off" />
+        <div class="hint">Anahtar yalnızca bu tarayıcıda (chrome.storage.local) saklanır ve yalnızca arka plan betiğinden, yukarıdaki adrese gönderilir. Analiz edilen sayfalar anahtara erişemez. page-agent'in demo LLM'i kullanılmaz.</div>
+        <label><input id="autoAnalyze" type="checkbox" /> Sözleşme sayfası tanındığında otomatik analiz et</label>
+        <div class="hint">Kapalıyken sayfa metni siz "Analiz et" diyene kadar LLM'e gönderilmez.</div>
+        <div class="row"><button class="primary" type="submit">Kaydet</button><span id="status" class="small muted"></span></div>
+      </form>
+    </div>
+    <script src="options.js"></script>
+  </body>
+</html>

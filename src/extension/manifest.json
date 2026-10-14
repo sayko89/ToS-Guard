@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "ToS Guard — Koşul Risk Raporu",
+  "short_name": "ToS Guard",
+  "version": "1.0.0",
+  "description": "Kullanım koşulları, gizlilik politikası ve abonelik şartlarını alıntılı, doğrulanmış bir risk raporuna çevirir. Hukuki tavsiye değildir.",
+  "minimum_chrome_version": "116",
+  "action": { "default_title": "ToS Guard", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "panel.html" },
+  "options_page": "options.html",
+  "permissions": ["storage", "scripting", "sidePanel", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "optional_host_permissions": ["https://*/*", "http://localhost/*", "http://127.0.0.1/*"],
+  "content_scripts": [{ "matches": ["http://*/*", "https://*/*"], "js": ["detector.js"], "run_at": "document_idle" }],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'" }
+}
