@@ -22,7 +22,7 @@ npm test               # 31 birim + pipeline + injection testi
 ```
 
 1. Chrome → `chrome://extensions` → **Geliştirici modu** → **Paketlenmemiş öğe yükle** → `dist/extension`
-2. Uzantı **Ayarlar**: OpenAI uyumlu API adresi, model ve **kendi API anahtarınız** (page-agent'in demo LLM'i kullanılmaz). OpenAI, OpenRouter, DashScope/Qwen veya yerel Ollama (`http://localhost:11434/v1`) çalışır.
+2. Uzantı **Ayarlar**: OpenAI uyumlu API adresi, model ve **kendi API anahtarınız** (page-agent'in demo LLM'i kullanılmaz). OpenAI, Gemini (`https://generativelanguage.googleapis.com/v1beta/openai`), OpenRouter, DashScope/Qwen veya yerel Ollama (`http://localhost:11434/v1`) çalışır.
 3. Herhangi bir koşullar/gizlilik sayfası açın → simgede turuncu **!** rozeti çıkar → simgeye tıklayın → yan panelde **Koşulları analiz et**.
 
 Anahtarsız denemek için sahte LLM: `npm run mock-llm` ve ayarlarda adres `http://localhost:8788/v1` (sonuçlar gerçek analiz değildir; ekranda `[MOCK]` yazar).
