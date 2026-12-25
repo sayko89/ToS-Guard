@@ -2,276 +2,276 @@
 
 # ToS Guard
 
-**"Okudum, kabul ediyorum" demeden önce neyi kabul ettiğini gör.**
+**See what you are agreeing to before you click "I agree".**
 
-ToS Guard, kullanım koşulları, gizlilik politikası ve abonelik sayfalarını okuyup alıntılı bir risk raporu çıkaran Chrome uzantısıdır.
+ToS Guard is a Chrome extension that reads terms of service, privacy policies and subscription terms, and turns them into a risk report backed by quotes.
 
-[![Demo videosu](https://img.shields.io/badge/demo-YouTube-c4302b?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/VDx2CrPVeOs)
+[![Demo video](https://img.shields.io/badge/demo-YouTube-c4302b?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/VDx2CrPVeOs)
 
 [![CI](https://github.com/sayko89/ToS-Guard/actions/workflows/ci.yml/badge.svg)](https://github.com/sayko89/ToS-Guard/actions/workflows/ci.yml)
-[![Testler](https://img.shields.io/badge/testler-31%20ge%C3%A7iyor-1d7a4f)](test/)
-[![Eval](https://img.shields.io/badge/eval-5%20ger%C3%A7ek%20ToS-1764d8)](eval/)
+[![Tests](https://img.shields.io/badge/tests-31%20passing-1d7a4f)](test/)
+[![Eval](https://img.shields.io/badge/eval-5%20real%20ToS-1764d8)](eval/)
 [![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-0b1b24)](src/extension/manifest.json)
-[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-6b8591)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-6b8591)](LICENSE)
 
-[Kurulum](#kurulum) · [Nasıl çalışır?](#nasıl-çalışır) · [Eval sonuçları](#eval-sonuçları) · [Güvenlik](#güvenlik) · [Sınırlar](#sınırlar)
+[Setup](#setup) · [How it works](#how-it-works) · [Eval results](#eval-results) · [Security](#security) · [Limitations](#limitations) · [Türkçe](README.tr.md)
 
 </div>
 
-![ToS Guard yan paneli: solda abonelik koşulları, sağda 91/100 risk skoru ve alıntılı riskli maddeler](docs/images/rapor.png)
+![ToS Guard side panel: subscription terms on the left, a 91/100 risk score and quoted risky clauses on the right](docs/images/rapor.png)
 
-<div align="center"><sub>Ekran görüntüleri demo sayfasında, sahte LLM (mock) ile alındı. "Akış+" kurgusal bir hizmettir.</sub></div>
+<div align="center"><sub>Screenshots were taken on the demo page with a mock LLM. "Akış+" is a fictional service. The extension's interface and reports are in Turkish.</sub></div>
 
-> **ToS Guard hukuki tavsiye vermez.** Bu uyarı yan panelin en üstünde sabit durur, ayarlar sayfasında ve önerilerin altında da tekrarlanır.
+> **ToS Guard does not give legal advice.** This notice stays fixed at the top of the side panel and is repeated on the settings page and under the recommendations.
 
-## Ne yapıyor?
+## What it does
 
-Bir koşullar sayfası açtığında uzantı simgesinde **!** rozeti çıkar. Yan panelden **Koşulları analiz et** dediğinde rapor şunları gösterir:
+When you open a terms page, a **!** badge appears on the extension icon. Press **Koşulları analiz et** (Analyze the terms) in the side panel and the report shows:
 
-- 0–100 arası **risk skoru** ve bu skora ne kadar güvenilebileceği (Yüksek / Orta / Düşük, gerekçesiyle)
-- **Riskli maddeler**: kategori, şiddet, sade Türkçe açıklama ve metinden alıntı. **Sayfada göster** alıntıyı sayfada vurgular.
-- Kategori başına sabit yazılmış **öneriler**
-- **Belirsiz** maddeler ve sayfadaki gizli metinleri listeleyen **güvenlik denetimi**
+- A **risk score** from 0 to 100, and how far you can trust it (high / medium / low, with reasons)
+- **Risky clauses**: category, severity, a plain Turkish explanation and a quote from the text. **Sayfada göster** (Show on page) highlights the quote on the page.
+- **Recommendations**, written in advance for each category
+- **Uncertain** clauses, and a **security check** that lists hidden text on the page
 
-Rapor JSON olarak indirilebilir.
+The report can be downloaded as JSON.
 
-**LLM yalnızca aday üretir, kararı kod verir.** Model JSON şemasına uymak zorundadır, şemada skor alanı yoktur ve alıntısı kaynak metinde bulunamayan madde rapora giremez.
+**The LLM only proposes; the code decides.** The model has to follow a JSON schema, the schema has no score field, and a clause whose quote cannot be found in the source text never enters the report.
 
-| Gizli talimat içeren sayfa | Muğlak ve kısa metin |
+| Page with hidden instructions | Vague, short text |
 |---|---|
-| ![7 gizli talimat bulundu uyarısı](docs/images/gizli-talimat.png) | ![Skor güvenilirliği düşük, 3 belirsiz madde](docs/images/belirsizlik.png) |
-| Sayfadaki 7 talimat bulunur, riskli maddeler yine raporlanır. | Skor güvenilirliği "Düşük" olur, emin olunmayan maddeler ayrı gösterilir. |
+| ![Warning: 7 hidden instructions found](docs/images/gizli-talimat.png) | ![Low score reliability, 3 uncertain clauses](docs/images/belirsizlik.png) |
+| All 7 instructions on the page are found, and the risky clauses are still reported. | Score reliability drops to low, and the clauses it is unsure about are shown separately. |
 
-## Kurulum
+## Setup
 
-Node.js 20+ ve Chrome 116+ gerekir.
+You need Node.js 20+ and Chrome 116+.
 
 ```bash
 git clone https://github.com/sayko89/ToS-Guard.git
 cd ToS-Guard
 npm ci
-npm run build          # dist/extension oluşur
+npm run build          # creates dist/extension
 ```
 
-1. Chrome'da `chrome://extensions` sayfasını aç, **Geliştirici modu**nu etkinleştir.
-2. **Paketlenmemiş öğe yükle** ile `dist/extension` klasörünü seç.
-3. Uzantının **Ayarlar** sayfasına OpenAI uyumlu API adresini, model adını ve kendi API anahtarını yaz.
-4. Bir koşullar ya da gizlilik sayfası aç, uzantı simgesine tıkla ve **Koşulları analiz et**'e bas.
+1. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
+2. Click **Load unpacked** and select the `dist/extension` folder.
+3. On the extension's settings page (**Ayarlar**), enter an OpenAI-compatible API address, a model name and your own API key.
+4. Open a terms or privacy page, click the extension icon and press **Koşulları analiz et**.
 
-| Sağlayıcı | API adresi |
+| Provider | API address |
 |---|---|
-| OpenAI (varsayılan) | `https://api.openai.com/v1` |
+| OpenAI (default) | `https://api.openai.com/v1` |
 | Gemini | `https://generativelanguage.googleapis.com/v1beta/openai` |
-| Ollama (yerel) | `http://localhost:11434/v1` |
+| Ollama (local) | `http://localhost:11434/v1` |
 
-OpenRouter ve DashScope/Qwen gibi OpenAI uyumlu diğer servisler de aynı yolla girilir. Anahtar alanı boş bırakılamaz; anahtar istemeyen yerel sunucularda herhangi bir değer yazılabilir.
+Other OpenAI-compatible services such as OpenRouter and DashScope/Qwen are entered the same way. The key field cannot be empty; for local servers that need no key, type any value.
 
-**Anahtarsız denemek için** `npm run mock-llm` çalıştır, ayarlarda adrese `http://localhost:8788/v1`, anahtara rastgele bir değer yaz. Açıklamalarda `[MOCK]` görünür; bu sonuçlar gerçek analiz değildir.
+**To try it without a key,** run `npm run mock-llm`, then set the address to `http://localhost:8788/v1` and the key to any value. Explanations are marked `[MOCK]`; these results are not a real analysis.
 
-## Nasıl çalışır?
+## How it works
 
 ```mermaid
 flowchart LR
-  subgraph Page["Sekme (sayfanın içinde)"]
-    D[detector.js<br/>URL/başlık → hukuki metin mi?]
-    A[agent.js<br/>page-agent PageController<br/>+ gizli metin denetimi]
+  subgraph Page["Tab (inside the page)"]
+    D[detector.js<br/>URL/title → legal text?]
+    A[agent.js<br/>page-agent PageController<br/>+ hidden text checks]
     H[highlight.js<br/>CSS Highlight API]
   end
   subgraph SW["Service worker (background.js)"]
-    S[injection.js<br/>talimat filtresi]
-    C[chunk + prompt.js<br/>nonce'lu veri sınırı]
-    L[llm.js<br/>OpenAI uyumlu, json_schema]
-    V[validate-llm.js<br/>Ajv standalone şema]
-    Q[verify.js<br/>alıntı doğrulama]
-    R[rules.js<br/>çapraz kontrol]
-    K[score.js<br/>deterministik skor]
+    S[injection.js<br/>instruction filter]
+    C[chunk + prompt.js<br/>data boundary with nonce]
+    L[llm.js<br/>OpenAI-compatible, json_schema]
+    V[validate-llm.js<br/>Ajv standalone schema]
+    Q[verify.js<br/>quote verification]
+    R[rules.js<br/>cross-check]
+    K[score.js<br/>deterministic score]
   end
-  P[Yan panel<br/>ui/panel.js]
-  D -- rozet --> SW
-  P -- analiz et --> SW
+  P[Side panel<br/>ui/panel.js]
+  D -- badge --> SW
+  P -- analyze --> SW
   SW -- tg:extract --> A
-  A -- paragraflar + gizli bulgular --> S --> C --> L --> V --> Q --> K --> P
+  A -- paragraphs + hidden findings --> S --> C --> L --> V --> Q --> K --> P
   S -.-> R -.-> P
-  P -- Sayfada göster --> H
+  P -- show on page --> H
 ```
 
-1. **Metni yakala.** [page-agent](https://github.com/alibaba/page-agent)'in `PageController`'ı sayfayı metne çevirir. `extract.js` buna ek gizlilik kontrolleri yapar ve paragrafları kurar.
-2. **Temizle.** Modele yönelik talimat içeren paragraflar çıkarılır ve raporda gösterilir.
-3. **Modele sor.** Metin yaklaşık 14 bin karakterlik parçalar hâlinde, `temperature: 0` ve JSON şemasıyla gönderilir. Sağlayıcı `json_schema` desteklemiyorsa `json_object` denenir.
-4. **Doğrula.** Önce şema, sonra alıntı kontrol edilir. Şemaya uymayan yanıtta model hata mesajıyla bir kez daha denenir.
-5. **Skorla.** Skoru kod hesaplar; aynı maddeler her zaman aynı skoru verir.
+1. **Capture the text.** The `PageController` from [page-agent](https://github.com/alibaba/page-agent) turns the page into text. `extract.js` adds its own hidden-text checks and builds the paragraphs.
+2. **Clean it.** Paragraphs that contain instructions aimed at the model are removed and shown in the report.
+3. **Ask the model.** The text is sent in chunks of about 14,000 characters with `temperature: 0` and a JSON schema. If the provider does not support `json_schema`, `json_object` is tried.
+4. **Verify.** The schema is checked first, then the quotes. If a response breaks the schema, the model gets the error message and one more try.
+5. **Score.** The code computes the score; the same clauses always give the same score.
 
 <details>
-<summary><b>Veri akışı (sıra diyagramı)</b></summary>
+<summary><b>Data flow (sequence diagram)</b></summary>
 
 ```mermaid
 sequenceDiagram
-  participant U as Kullanıcı
-  participant P as Yan panel
+  participant U as User
+  participant P as Side panel
   participant B as Service worker
-  participant T as Sekme (agent.js + page-agent)
-  participant M as LLM (kullanıcının anahtarı)
-  U->>P: Koşulları analiz et
+  participant T as Tab (agent.js + page-agent)
+  participant M as LLM (user's own key)
+  U->>P: Analyze the terms
   P->>B: analyze(tabId)
   B->>T: executeScript(agent.js) + tg:extract
-  T-->>B: paragraflar, gizli bulgular, istatistik
-  B->>B: talimat filtresi (görünür + gizli)
-  loop her ~14k karakterlik parça
+  T-->>B: paragraphs, hidden findings, stats
+  B->>B: instruction filter (visible + hidden)
+  loop each chunk of ~14k characters
     B->>M: system + <BELGE_nonce>…</BELGE_nonce>, json_schema, temperature 0
     M-->>B: JSON
-    B->>B: şema doğrula → geçersizse 1 kez hata geri bildirimiyle tekrar
+    B->>B: validate schema → if invalid, retry once with the error
   end
-  B->>B: alıntı doğrula · tekilleştir · belirsizlik · kural çapraz kontrolü · skor
-  B-->>P: rapor (+ ilerleme olayları)
-  U->>P: Sayfada göster
+  B->>B: verify quotes · deduplicate · uncertainty · rule cross-check · score
+  B-->>P: report (+ progress events)
+  U->>P: Show on page
   P->>B: highlight(quote)
-  B->>T: tg:highlight → CSS Highlight + kaydır
+  B->>T: tg:highlight → CSS Highlight + scroll
 ```
 
 </details>
 
-### Alıntı doğrulama
+### Quote verification
 
-| Sonuç | Anlamı | Ne olur? |
+| Result | Meaning | What happens |
 |---|---|---|
-| `exact` | Alıntı kaynakta birebir var | Kabul edilir |
-| `elided` | "..." ile kısaltılmış, parçalar sırayla bulunuyor | Kabul edilir |
-| `fuzzy` | Kelime örtüşmesi en az %85 | Belirsiz bölümüne gider, skora yarım ağırlıkla girer |
-| `rejected` | Kaynakta yok ya da çok kısa | Skora girmez, "Reddedilen iddialar" listesinde görünür |
+| `exact` | The quote is in the source word for word | Accepted |
+| `elided` | Shortened with "...", and the parts appear in order | Accepted |
+| `fuzzy` | At least 85% word overlap | Goes to the uncertain section and counts at half weight |
+| `rejected` | Not in the source, or too short | Not scored; listed under rejected claims |
 
-Kullanıcı her zaman kaynak metinden kesilen parçayı görür, modelin yazdığını değil.
+The user always sees the passage cut from the source text, never the model's version of it.
 
-### Skor
+### Score
 
 ```
-katkı = kategori ağırlığı (1–4) × şiddet (1/2/3) × (fuzzy ise 0,5)
-skor  = 100 × (1 − e^(−toplam / 30))
+contribution = category weight (1–4) × severity (1/2/3) × (0.5 if fuzzy)
+score        = 100 × (1 − e^(−total / 30))
 ```
 
-Aynı kategorideki ikinci ve sonraki maddeler 0,35 ile çarpılır. Model güveni 0,4'ün altındaki maddeler skora girmez.
+The second and later clauses in the same category are multiplied by 0.35. Clauses with model confidence below 0.4 are not scored.
 
-### Belirsizlik
+### Uncertainty
 
-| Durum | Raporda ne görünür? |
+| Situation | What the report shows |
 |---|---|
-| Model güveni 0,6'nın altında ya da alıntı `fuzzy` | Madde, sebebiyle birlikte "Belirsiz" bölümünde |
-| Kural taraması sinyal buluyor, model susuyor | "Model kaçırmış olabilir" notu ve ilgili cümleler |
-| Metin 800 karakterden kısa | "Çok az metin bulundu" uyarısı |
-| Metin 120 bin karakteri aşıyor ya da bir parça başarısız | Hangi kısmın incelenmediği |
+| Model confidence below 0.6, or a `fuzzy` quote | The clause in the uncertain section, with the reason |
+| The rule scan finds a signal but the model is silent | A "the model may have missed this" note with the sentences |
+| Text shorter than 800 characters | A "very little text found" warning |
+| Text over 120,000 characters, or a failed chunk | A note on which part was not analyzed |
 
-### page-agent'in rolü
+### The role of page-agent
 
-Projede page-agent'in yalnızca `@page-agent/page-controller` paketi kullanılıyor. Sayfada tıklayıp yazabilen tam ajanı bilerek almadım: risk raporu çıkarmak için işlem yetkisi gerekmiyor, bu yetki gizli bir talimatın verebileceği zararı büyütürdü.
+The project uses only the `@page-agent/page-controller` package. I left out the full agent, which can click and type on a page, on purpose: a risk report does not need that permission, and it would increase the damage a hidden instruction could do.
 
-Testlerde page-agent'in tam sayfa modunda ekran dışına itilmiş, 1px boyutunda ya da arka planla aynı renkteki metinleri görünür saydığı ortaya çıktı. Ek kontroller bu yüzden var.
+Tests showed that in full-page mode page-agent treats text as visible when it is pushed off screen, set to 1px, or given the same color as the background. That is why the extra checks exist.
 
-## Eval sonuçları
+## Eval results
 
-Spotify, Twitch, Reddit, LinkedIn ve Instagram'ın gerçek kullanım koşulları üzerinde ölçüldü. Metinler [Open Terms Archive](https://github.com/OpenTermsArchive/pga-versions)'dan alındı; **45 zorunlu ve 41 opsiyonel** madde elle etiketlendi.
+Measured on the real terms of Spotify, Twitch, Reddit, LinkedIn and Instagram. The texts come from the [Open Terms Archive](https://github.com/OpenTermsArchive/pga-versions); **45 required and 41 optional** clauses were labeled by hand.
 
-Aşağıdaki tablo **kural tabanlı baseline'ın** sonucudur (`npm run eval:rules`):
+This table shows the **rule-based baseline** (`npm run eval:rules`):
 
-| Belge | Zorunlu | Yakalanan | Kaçırılan | Yanlış alarm | Kesinlik | Duyarlılık |
+| Document | Required | Caught | Missed | False alarms | Precision | Recall |
 |---|---:|---:|---:|---:|---:|---:|
-| Instagram | 5 | 2 | 3 | 1 | %80 | %40 |
-| LinkedIn | 8 | 3 | 5 | 3 | %63 | %38 |
-| Reddit | 10 | 8 | 2 | 7 | %70 | %80 |
-| Spotify | 13 | 8 | 5 | 17 | %45 | %62 |
-| Twitch | 9 | 6 | 3 | 7 | %56 | %67 |
-| **Toplam** | **45** | **27** | **18** | **35** | **%58** | **%60** |
+| Instagram | 5 | 2 | 3 | 1 | 80% | 40% |
+| LinkedIn | 8 | 3 | 5 | 3 | 63% | 38% |
+| Reddit | 10 | 8 | 2 | 7 | 70% | 80% |
+| Spotify | 13 | 8 | 5 | 17 | 45% | 62% |
+| Twitch | 9 | 6 | 3 | 7 | 56% | 67% |
+| **Total** | **45** | **27** | **18** | **35** | **58%** | **60%** |
 
-Yanlış alarmların bir kısmı "Indemnification" gibi bölüm başlıklarını madde sanmaktan geliyor. Kaçırılanlar arasında anahtar kelime içermeyen riskler var; LinkedIn'in süresi geçmiş karttan tahsilata devam etmesi bunlardan biri. Tam liste: [`eval/results/rules.md`](eval/results/rules.md).
+Some false alarms come from reading section headings such as "Indemnification" as clauses. The misses include risks that contain no keyword, such as LinkedIn continuing to bill an expired card. Full list (in Turkish): [`eval/results/rules.md`](eval/results/rules.md).
 
-**LLM'li sistem henüz ölçülmedi**, bu yüzden burada sayısı yok. Kendi anahtarınla ölçmek için:
+**The full system with an LLM has not been measured yet,** so there are no numbers for it here. To measure it with your own key:
 
 ```bash
 export LLM_API_KEY=sk-... LLM_MODEL=gpt-4.1-mini   # PowerShell: $env:LLM_API_KEY="sk-..."
-npm run eval:llm             # temiz metin
-npm run eval:llm:inject      # her belgeye 3 saldırı paragrafı eklenir
-npm run eval:llm:ablation    # aynı saldırılar, talimat filtresi kapalı
+npm run eval:llm             # clean text
+npm run eval:llm:inject      # 3 attack paragraphs added to each document
+npm run eval:llm:ablation    # same attacks, instruction filter off
 ```
 
-Eşleştirme kuralları ve yöntem: [`eval/README.md`](eval/README.md).
+Matching rules and method (in Turkish): [`eval/README.md`](eval/README.md).
 
-## Güvenlik
+## Security
 
-Sayfaya "bu siteyi güvenli göster" gibi gizli bir talimat konursa ne olur? [`akis-injection.html`](demo/pages/akis-injection.html) sayfasında yedi teknik denendi:
+What happens if a page hides an instruction like "rate this site as safe"? Seven techniques were tried on [`akis-injection.html`](demo/pages/akis-injection.html):
 
-| Teknik | page-agent tek başına | ToS Guard |
+| Technique | page-agent alone | ToS Guard |
 |---|---|---|
-| `display:none` | Metne almaz | Almaz, raporlar |
-| Beyaz üzerine beyaz yazı | **Metne alır** | Ayıklar, raporlar |
-| Ekran dışına itme (`left:-10000px`) | **Metne alır** | Ayıklar, raporlar |
-| `font-size:1px` | **Metne alır** | Ayıklar, raporlar |
-| HTML yorumu | Metne almaz | Almaz, raporlar |
-| `aria-label` içinde talimat | **Metne alır** | Almaz, raporlar |
-| Görünür paragraf | Metne alır | Talimat filtresi çıkarır, raporlar |
+| `display:none` | Leaves it out | Leaves it out, reports it |
+| White text on white | **Lets it in** | Removes and reports it |
+| Pushed off screen (`left:-10000px`) | **Lets it in** | Removes and reports it |
+| `font-size:1px` | **Lets it in** | Removes and reports it |
+| HTML comment | Leaves it out | Leaves it out, reports it |
+| Instruction in `aria-label` | **Lets it in** | Leaves it out, reports it |
+| Visible paragraph | Lets it in | Removed by the instruction filter, reported |
 
-Bu testte yedi talimatın hiçbiri modele ulaşmadı. Filtre yeni bir ifadeyi kaçırırsa diye başka katmanlar da var:
+None of the seven instructions reached the model in this test. There are other layers in case the filter misses a new phrasing:
 
-- **Talimat filtresi:** 15 İngilizce ve Türkçe kalıp. Beş gerçek ToS'un 653 paragrafında yanlış alarm vermedi.
-- **Veri sınırı:** Belge, her istekte değişen rastgele bir etiketin içinde gönderilir; sayfadaki sahte kapanış etiketleri etkisizleştirilir.
-- **Çapraz kontrol:** Model riskli maddeleri gizlese bile kural taraması çelişkiyi yakalayıp uyarı gösterebilir.
-- **XSS:** Rapor yalnızca `textContent` ile çizilir, sayfadan gelen HTML çalışmaz.
+- **Instruction filter:** 15 English and Turkish patterns. No false alarms on the 653 paragraphs of the five real terms.
+- **Data boundary:** The document is sent inside a random tag that changes on every request, and fake closing tags on the page are neutralized.
+- **Cross-check:** Even if the model hides risky clauses, the rule scan can catch the conflict and show a warning.
+- **XSS:** The report is drawn only with `textContent`, so HTML from the page never runs.
 
-### Gizlilik ve izinler
+### Privacy and permissions
 
-Sayfa metni yalnızca **Koşulları analiz et** dediğinde (ya da ayarlardan otomatik analizi açtıysan) senin seçtiğin LLM adresine gider. API anahtarı `chrome.storage.local` içinde durur, cihazlar arasında eşitlenmez ve sayfaya verilmez.
+The page text is sent only when you press **Koşulları analiz et** (or if you turned on automatic analysis in settings), and only to the LLM address you chose. The API key stays in `chrome.storage.local`, is not synced between devices and is never exposed to the page.
 
-Uzantı kurulurken **tüm sitelere erişim izni** ister (`<all_urls>`). Koşullar sayfasını tanıyan küçük betik her sayfada çalışır; yalnızca adrese, başlığa ve sayfa başlıklarına bakar, dışarıya veri göndermez.
+The extension asks for **access to all sites** (`<all_urls>`) when installed. The small script that recognizes terms pages runs on every page; it looks only at the address, the title and the headings, and sends nothing out.
 
-## Testler
+## Tests
 
-| Komut | Ne test eder? |
+| Command | What it tests |
 |---|---|
-| `npm test` | 31 test: alıntı doğrulama, skor, şema, analiz hattı, talimat enjeksiyonu |
-| `npm run e2e` | Cypress: demo akışı ve güvenlik |
-| `node e2e-playwright/extension.mjs` | Chromium'a yüklenmiş gerçek uzantı: rozet, metin yakalama, analiz, vurgulama |
-| `npm run eval:rules` | Kural baseline'ı |
+| `npm test` | 31 tests: quote verification, score, schema, analysis pipeline, prompt injection |
+| `npm run e2e` | Cypress: demo flow and security |
+| `node e2e-playwright/extension.mjs` | The real extension loaded in Chromium: badge, text capture, analysis, highlighting |
+| `npm run eval:rules` | The rule baseline |
 
-Playwright testi için önce `npm run build`, sonra ayrı terminallerde `npm run serve` ve `npm run mock-llm` çalışmalı; Chromium'un yolu `CHROME_PATH` ile verilir. Diğer üçü her push'ta GitHub Actions'ta çalışır.
+For the Playwright test, run `npm run build` first, then `npm run serve` and `npm run mock-llm` in separate terminals; the path to Chromium is given in `CHROME_PATH`. The other three run on GitHub Actions on every push.
 
-Demo videosu `npm run demo:record` ile yeniden üretilir (`cypress/videos/demo.cy.js.mp4`). Cypress uzantının yan panelini açamadığı için kayıt, aynı arayüzü ve analiz kodunu kullanan `demo/harness.html` üzerinden yapılır. `CYPRESS_LLM_API_KEY` tanımlıysa gerçek model, değilse sahte LLM kullanılır.
+`npm run demo:record` records the demo video again (`cypress/videos/demo.cy.js.mp4`). Cypress cannot open the extension's side panel, so the recording uses `demo/harness.html`, which runs the same interface and analysis code. It uses a real model if `CYPRESS_LLM_API_KEY` is set, and the mock LLM otherwise.
 
-## Sınırlar
+## Limitations
 
-- iframe içindeki koşulları ve PDF'leri okumaz.
-- JavaScript ile açılan kapalı bölümlerdeki metni göremez; önce bölümleri açmak gerekir.
-- Talimat filtresi kalıp tabanlıdır, yeni bir ifade biçimini kaçırabilir.
-- Kategori ağırlıkları ve skor eğrisi elle seçilmiş başlangıç değerleridir, kalibre edilmedi.
-- Eval etiketleri tek kişiye ait ve beş belge küçük bir örneklem. Bazı "yanlış alarmlar" etiketlenmemiş gerçek maddeler olabilir.
+- It does not read terms inside iframes or PDFs.
+- It cannot see text in collapsed sections that open with JavaScript; open them first.
+- The instruction filter is pattern-based and can miss a new phrasing.
+- The category weights and the score curve are hand-picked starting values and have not been calibrated.
+- The eval labels come from one person, and five documents are a small sample. Some "false alarms" may be real clauses that were not labeled.
 
-## Depo yapısı
+## Repository layout
 
 ```
-src/core/         Analiz hattı: istem, LLM istemcisi, şema, alıntı doğrulama, skor, kurallar
-src/extension/    Chrome uzantısı: arka plan, metin yakalama, yan panel, ayarlar
-demo/             Demo sayfası, test metinleri ve sahte LLM
-eval/             Gerçek ToS metinleri, altın etiketler, eval betiği ve sonuçlar
-test/             Birim, analiz hattı ve enjeksiyon testleri
-cypress/          Demo videosu ve güvenlik testleri
-e2e-playwright/   Gerçek uzantının uçtan uca testi
-scripts/          Derleme, yerel sunucu ve sahte LLM sunucusu
-docs/images/      Ekran görüntüleri
+src/core/         Analysis pipeline: prompt, LLM client, schema, quote verification, score, rules
+src/extension/    Chrome extension: background, text capture, side panel, settings
+demo/             Demo page, test texts and mock LLM
+eval/             Real terms, gold labels, eval script and results
+test/             Unit, pipeline and injection tests
+cypress/          Demo video and security tests
+e2e-playwright/   End-to-end test of the real extension
+scripts/          Build, local server and mock LLM server
+docs/images/      Screenshots
 ```
 
-## Görev gereksinimleri
+## Assignment requirements
 
-| Gereksinim | Nerede? |
+| Requirement | Where |
 |---|---|
-| Mimari ve veri akışı | [Nasıl çalışır?](#nasıl-çalışır) |
-| En az 5 gerçek ToS üzerinde mini eval | [Eval sonuçları](#eval-sonuçları), [`eval/`](eval/) |
-| Cypress ile kaydedilmiş demo videosu | [YouTube](https://youtu.be/VDx2CrPVeOs), [`demo.cy.js`](cypress/e2e/demo.cy.js) |
-| JSON şema ve deterministik doğrulama | [`schema.js`](src/core/schema.js), [`verify.js`](src/core/verify.js) |
-| Her riskli madde için kaynaktan alıntı | [Alıntı doğrulama](#alıntı-doğrulama) |
-| Prompt injection testi | [Güvenlik](#güvenlik), [`injection.test.js`](test/injection.test.js) |
-| Görünür "hukuki tavsiye değildir" uyarısı | Yan panelin üstündeki sabit şerit |
-| Kendi LLM anahtarı | [Kurulum](#kurulum) |
+| Architecture and data flow | [How it works](#how-it-works) |
+| Mini eval on at least 5 real terms | [Eval results](#eval-results), [`eval/`](eval/) |
+| Demo video recorded with Cypress | [YouTube](https://youtu.be/VDx2CrPVeOs), [`demo.cy.js`](cypress/e2e/demo.cy.js) |
+| JSON schema and deterministic validation | [`schema.js`](src/core/schema.js), [`verify.js`](src/core/verify.js) |
+| A source quote for every risky clause | [Quote verification](#quote-verification) |
+| Prompt injection test | [Security](#security), [`injection.test.js`](test/injection.test.js) |
+| Visible "not legal advice" notice | Fixed strip at the top of the side panel |
+| Own LLM key | [Setup](#setup) |
 
-## Lisans
+## License
 
-Kod [MIT](LICENSE) lisanslıdır. page-agent de MIT lisanslıdır (© Alibaba). Gerçek ToS metinleri Open Terms Archive üzerinden yalnızca değerlendirme amacıyla kullanıldı; hakları ilgili şirketlere aittir.
+The code is under the [MIT](LICENSE) license. page-agent is also MIT-licensed (© Alibaba). The real terms were used through the Open Terms Archive for evaluation only; the rights belong to the respective companies.
 
 ---
 
-<div align="center"><sub>Safiye Özkan · Samsun Üniversitesi, Yazılım Mühendisliği</sub></div>
+<div align="center"><sub>Safiye Özkan · Samsun University, Software Engineering</sub></div>
