@@ -13,7 +13,8 @@
     "eval:rules": "node eval/run-eval.mjs --system rules",
     "eval:llm": "node eval/run-eval.mjs --system llm",
     "eval:llm:inject": "node eval/run-eval.mjs --system llm --inject",
-    "eval:llm:ablation": "node eval/run-eval.mjs --system llm --inject --no-sanitize"
+    "eval:llm:ablation": "node eval/run-eval.mjs --system llm --inject --no-sanitize",
+    "charts": "node scripts/charts.mjs"
   },
   "license": "MIT",
   "dependencies": {

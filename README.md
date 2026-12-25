@@ -150,6 +150,39 @@ score        = 100 × (1 − e^(−total / 30))
 
 The second and later clauses in the same category are multiplied by 0.35. Clauses with model confidence below 0.4 are not scored.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/score-en-dark.svg">
+  <img src="docs/charts/score-en-light.svg" alt="Line chart: the score rises quickly at first and flattens as it approaches 100" width="760">
+</picture>
+
+An example with high-severity clauses and verified quotes, computed with [`score.js`](src/core/score.js):
+
+| Clauses found | Total contribution | Score | Band |
+|---|---:|---:|---|
+| Automatic renewal | 3 × 3 = 9 | 26 | Low |
+| + Arbitration / class waiver | 9 + 4 × 3 = 21 | 50 | Medium |
+| + No refunds | 21 + 3 × 3 = 30 | 63 | High |
+
+### Categories and weights
+
+The weights are fixed in [`taxonomy.js`](src/core/taxonomy.js); the model cannot change them. The last two columns show how the rule baseline did on the required clauses.
+
+| Category | Weight | Caught | Missed |
+|---|---:|---:|---:|
+| Arbitration / class waiver | 4 | 2 | 1 |
+| Automatic renewal | 3 | 1 | 2 |
+| Unilateral price change | 3 | 0 | 2 |
+| No refunds | 3 | 1 | 1 |
+| Broad license to your content | 3 | 7 | 0 |
+| Data sharing / ads | 3 | 0 | 1 |
+| Use for AI training | 3 | 1 | 0 |
+| Unilateral change of terms | 2 | 2 | 4 |
+| Unilateral account closure | 2 | 2 | 5 |
+| Limitation of liability | 2 | 7 | 2 |
+| Indemnification | 2 | 3 | 0 |
+| Foreign jurisdiction / law | 1 | 1 | 0 |
+| Other | 1 | – | – |
+
 ### Uncertainty
 
 | Situation | What the report shows |
@@ -169,6 +202,11 @@ Tests showed that in full-page mode page-agent treats text as visible when it is
 
 Measured on the real terms of Spotify, Twitch, Reddit, LinkedIn and Instagram. The texts come from the [Open Terms Archive](https://github.com/OpenTermsArchive/pga-versions); **45 required and 41 optional** clauses were labeled by hand.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/documents-en-dark.svg">
+  <img src="docs/charts/documents-en-light.svg" alt="Bar chart: required clauses caught and missed, and false alarms, for each document" width="760">
+</picture>
+
 This table shows the **rule-based baseline** (`npm run eval:rules`):
 
 | Document | Required | Caught | Missed | False alarms | Precision | Recall |
@@ -179,6 +217,13 @@ This table shows the **rule-based baseline** (`npm run eval:rules`):
 | Spotify | 13 | 8 | 5 | 17 | 45% | 62% |
 | Twitch | 9 | 6 | 3 | 7 | 56% | 67% |
 | **Total** | **45** | **27** | **18** | **35** | **58%** | **60%** |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/categories-en-dark.svg">
+  <img src="docs/charts/categories-en-light.svg" alt="Bar chart: required clauses caught and missed in each category" width="760">
+</picture>
+
+The baseline does best on clauses with standard wording: it caught all 7 content license clauses and 7 of 9 liability clauses. It is weakest on account closure (2 of 7) and changes to the terms (2 of 6). Several categories have only one to three clauses, so read those rows with care.
 
 Some false alarms come from reading section headings such as "Indemnification" as clauses. The misses include risks that contain no keyword, such as LinkedIn continuing to bill an expired card. Full list (in Turkish): [`eval/results/rules.md`](eval/results/rules.md).
 
@@ -229,6 +274,8 @@ The extension asks for **access to all sites** (`<all_urls>`) when installed. Th
 | `node e2e-playwright/extension.mjs` | The real extension loaded in Chromium: badge, text capture, analysis, highlighting |
 | `npm run eval:rules` | The rule baseline |
 
+The charts in this README are drawn from the eval results and the score code with `npm run charts`, so no number in them is typed by hand.
+
 For the Playwright test, run `npm run build` first, then `npm run serve` and `npm run mock-llm` in separate terminals; the path to Chromium is given in `CHROME_PATH`. The other three run on GitHub Actions on every push.
 
 `npm run demo:record` records the demo video again (`cypress/videos/demo.cy.js.mp4`). Cypress cannot open the extension's side panel, so the recording uses `demo/harness.html`, which runs the same interface and analysis code. It uses a real model if `CYPRESS_LLM_API_KEY` is set, and the mock LLM otherwise.
@@ -253,6 +300,7 @@ cypress/          Demo video and security tests
 e2e-playwright/   End-to-end test of the real extension
 scripts/          Build, local server and mock LLM server
 docs/images/      Screenshots
+docs/charts/      Charts in this README (npm run charts)
 ```
 
 ## Assignment requirements

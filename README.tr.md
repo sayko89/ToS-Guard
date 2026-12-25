@@ -150,6 +150,39 @@ skor  = 100 × (1 − e^(−toplam / 30))
 
 Aynı kategorideki ikinci ve sonraki maddeler 0,35 ile çarpılır. Model güveni 0,4'ün altındaki maddeler skora girmez.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/score-tr-dark.svg">
+  <img src="docs/charts/score-tr-light.svg" alt="Çizgi grafik: skor başta hızlı yükselir, 100'e yaklaştıkça yavaşlar" width="760">
+</picture>
+
+Yüksek şiddetli ve alıntısı doğrulanmış maddelerle bir örnek ([`score.js`](src/core/score.js) ile hesaplandı):
+
+| Bulunan maddeler | Toplam katkı | Skor | Seviye |
+|---|---:|---:|---|
+| Otomatik yenileme | 3 × 3 = 9 | 26 | Düşük |
+| + Tahkim / toplu dava feragati | 9 + 4 × 3 = 21 | 50 | Orta |
+| + İade yapılmaması | 21 + 3 × 3 = 30 | 63 | Yüksek |
+
+### Kategoriler ve ağırlıklar
+
+Ağırlıklar [`taxonomy.js`](src/core/taxonomy.js) içinde sabittir, model bunları değiştiremez. Son iki sütun kural baseline'ının zorunlu maddelerdeki sonucudur.
+
+| Kategori | Ağırlık | Yakalanan | Kaçırılan |
+|---|---:|---:|---:|
+| Tahkim / toplu dava feragati | 4 | 2 | 1 |
+| Otomatik yenileme | 3 | 1 | 2 |
+| Tek taraflı fiyat değişikliği | 3 | 0 | 2 |
+| İade yapılmaması | 3 | 1 | 1 |
+| İçeriğinize geniş lisans | 3 | 7 | 0 |
+| Veri paylaşımı / reklam | 3 | 0 | 1 |
+| Yapay zekâ eğitiminde kullanım | 3 | 1 | 0 |
+| Şartları tek taraflı değiştirme | 2 | 2 | 4 |
+| Hesabı tek taraflı kapatma | 2 | 2 | 5 |
+| Sorumluluk sınırlaması | 2 | 7 | 2 |
+| Tazmin yükümlülüğü | 2 | 3 | 0 |
+| Yabancı yargı yeri / hukuk | 1 | 1 | 0 |
+| Diğer | 1 | – | – |
+
 ### Belirsizlik
 
 | Durum | Raporda ne görünür? |
@@ -169,6 +202,11 @@ Testlerde page-agent'in tam sayfa modunda ekran dışına itilmiş, 1px boyutund
 
 Spotify, Twitch, Reddit, LinkedIn ve Instagram'ın gerçek kullanım koşulları üzerinde ölçüldü. Metinler [Open Terms Archive](https://github.com/OpenTermsArchive/pga-versions)'dan alındı; **45 zorunlu ve 41 opsiyonel** madde elle etiketlendi.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/documents-tr-dark.svg">
+  <img src="docs/charts/documents-tr-light.svg" alt="Çubuk grafik: her belgede yakalanan ve kaçırılan zorunlu maddeler ile yanlış alarmlar" width="760">
+</picture>
+
 Aşağıdaki tablo **kural tabanlı baseline'ın** sonucudur (`npm run eval:rules`):
 
 | Belge | Zorunlu | Yakalanan | Kaçırılan | Yanlış alarm | Kesinlik | Duyarlılık |
@@ -179,6 +217,13 @@ Aşağıdaki tablo **kural tabanlı baseline'ın** sonucudur (`npm run eval:rule
 | Spotify | 13 | 8 | 5 | 17 | %45 | %62 |
 | Twitch | 9 | 6 | 3 | 7 | %56 | %67 |
 | **Toplam** | **45** | **27** | **18** | **35** | **%58** | **%60** |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/categories-tr-dark.svg">
+  <img src="docs/charts/categories-tr-light.svg" alt="Çubuk grafik: her kategoride yakalanan ve kaçırılan zorunlu maddeler" width="760">
+</picture>
+
+Baseline kalıplaşmış ifadelerde iyi: 7 içerik lisansı maddesinin hepsini, 9 sorumluluk maddesinin 7'sini yakaladı. En zayıf olduğu yerler hesap kapatma (7'de 2) ve şart değişikliği (6'da 2). Bazı kategorilerde yalnızca bir ila üç madde var, o satırlara temkinli bakmak gerekir.
 
 Yanlış alarmların bir kısmı "Indemnification" gibi bölüm başlıklarını madde sanmaktan geliyor. Kaçırılanlar arasında anahtar kelime içermeyen riskler var; LinkedIn'in süresi geçmiş karttan tahsilata devam etmesi bunlardan biri. Tam liste: [`eval/results/rules.md`](eval/results/rules.md).
 
@@ -229,6 +274,8 @@ Uzantı kurulurken **tüm sitelere erişim izni** ister (`<all_urls>`). Koşulla
 | `node e2e-playwright/extension.mjs` | Chromium'a yüklenmiş gerçek uzantı: rozet, metin yakalama, analiz, vurgulama |
 | `npm run eval:rules` | Kural baseline'ı |
 
+Bu README'deki grafikler `npm run charts` ile eval sonuçlarından ve skor kodundan çizilir, içlerine elle sayı yazılmaz.
+
 Playwright testi için önce `npm run build`, sonra ayrı terminallerde `npm run serve` ve `npm run mock-llm` çalışmalı; Chromium'un yolu `CHROME_PATH` ile verilir. Diğer üçü her push'ta GitHub Actions'ta çalışır.
 
 Demo videosu `npm run demo:record` ile yeniden üretilir (`cypress/videos/demo.cy.js.mp4`). Cypress uzantının yan panelini açamadığı için kayıt, aynı arayüzü ve analiz kodunu kullanan `demo/harness.html` üzerinden yapılır. `CYPRESS_LLM_API_KEY` tanımlıysa gerçek model, değilse sahte LLM kullanılır.
@@ -253,6 +300,7 @@ cypress/          Demo videosu ve güvenlik testleri
 e2e-playwright/   Gerçek uzantının uçtan uca testi
 scripts/          Derleme, yerel sunucu ve sahte LLM sunucusu
 docs/images/      Ekran görüntüleri
+docs/charts/      Bu README'deki grafikler (npm run charts)
 ```
 
 ## Görev gereksinimleri
