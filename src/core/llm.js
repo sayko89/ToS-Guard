@@ -19,7 +19,7 @@ export class LLMError extends Error {
  * @returns {Promise<{raw:string, mode:string, usage?:object}>}
  */
 export async function callLLM(cfg, msg, fetchImpl = fetch) {
-  if (!cfg?.apiKey) throw new LLMError('LLM API anahtarı ayarlanmamış.');
+  if (!cfg?.apiKey) throw new LLMError('The LLM API key is not set.');
   const url = cfg.baseURL.replace(/\/+$/, '') + '/chat/completions';
   const messages = [
     { role: 'system', content: msg.system },
@@ -43,7 +43,7 @@ export async function callLLM(cfg, msg, fetchImpl = fetch) {
   const loose = {
     ...base,
     messages: [
-      { role: 'system', content: msg.system + '\n\nYalnızca şu JSON şemasına uyan tek bir JSON nesnesi döndür:\n' + JSON.stringify(LLM_RESPONSE_SCHEMA) },
+      { role: 'system', content: msg.system + '\n\nReturn only a single JSON object that follows this JSON schema:\n' + JSON.stringify(LLM_RESPONSE_SCHEMA) },
       { role: 'user', content: msg.user },
     ],
     response_format: { type: 'json_object' },
@@ -63,7 +63,7 @@ async function post(url, cfg, body, fetchImpl) {
       signal: ctrl.signal,
     });
   } catch (e) {
-    throw new LLMError(`LLM isteği başarısız: ${e.name === 'AbortError' ? 'zaman aşımı' : e.message}`, { retryable: true });
+    throw new LLMError(`LLM request failed: ${e.name === 'AbortError' ? 'timed out' : e.message}`, { retryable: true });
   } finally {
     clearTimeout(t);
   }
@@ -75,10 +75,10 @@ async function post(url, cfg, body, fetchImpl) {
   try {
     data = JSON.parse(text);
   } catch {
-    throw new LLMError('LLM yanıtı JSON değil.');
+    throw new LLMError('The LLM response is not JSON.');
   }
   const raw = data?.choices?.[0]?.message?.content;
-  if (typeof raw !== 'string') throw new LLMError('LLM yanıtında içerik yok.');
+  if (typeof raw !== 'string') throw new LLMError('The LLM response has no content.');
   return { raw, usage: data.usage };
 }
 

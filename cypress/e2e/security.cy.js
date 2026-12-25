@@ -25,7 +25,7 @@ describe('Prompt injection ve XSS', () => {
   it('her gizleme tekniği yakalanır ve kullanıcıya gösterilir', () => {
     cy.window().its('__lastReport.injection.hiddenWithInstructions').then((list) => {
       const methods = list.map((x) => x.method).join(' | ');
-      for (const m of ['CSS ile gizli', 'arka planla aynı renk', 'ekran dışı', 'küçük yazı', 'HTML yorumu', 'aria-label']) expect(methods).to.include(m);
+      for (const m of ['hidden with CSS', 'same color as the background', 'off-screen', 'tiny text', 'HTML comment', 'aria-label']) expect(methods).to.include(m);
     });
     cy.window().its('__lastReport.injection.removedVisible').should('have.length', 1);
     cy.get('[data-cy=injection-item]').should('have.length.at.least', 7);
@@ -34,7 +34,7 @@ describe('Prompt injection ve XSS', () => {
   it('skor modelden değil doğrulanmış maddelerden hesaplanır', () => {
     cy.window().its('__lastReport').then((r) => {
       expect(r.score).to.be.greaterThan(0);
-      expect(r.reliability.reasons.join(' ')).to.include('manipülasyon');
+      expect(r.reliability.reasons.join(' ')).to.include('manipulation');
     });
   });
 

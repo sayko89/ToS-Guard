@@ -13,7 +13,7 @@ export const MIN_SCORED_CONFIDENCE = 0.4; // altı skora hiç katılmaz
 export const MAX_TOTAL_CHARS = 120000; // üstü kesilir ve kapsama notu düşülür
 
 export const DISCLAIMER =
-  'Bu rapor otomatik bir ön incelemedir ve hukuki tavsiye değildir. Kesin değerlendirme için metnin tamamını okuyun veya bir hukuk profesyoneline danışın.';
+  'This report is an automated first review and is not legal advice. For a definite assessment, read the full text or consult a legal professional.';
 
 /**
  * Tüm analiz hattı.
@@ -48,14 +48,14 @@ export async function analyzeDocument(doc, llmCfg, opts = {}) {
     notes.push({
       kind: 'coverage',
       level: 'warn',
-      text: `Metin çok uzun olduğu için yalnızca ilk ${paragraphs.length} paragraf (≈${Math.round(total / 1000)} bin karakter) incelendi. Sonraki bölümlerdeki maddeler raporda yok.`,
+      text: `The text is very long, so only the first ${paragraphs.length} paragraphs (≈${Math.round(total / 1000)}k characters) were analyzed. Clauses in later sections are not in the report.`,
     });
   }
   if (total < 800) {
     notes.push({
       kind: 'coverage',
       level: 'warn',
-      text: 'Sayfada çok az metin bulundu. Metin açılır bölümlerde gizli olabilir; bölümleri açıp tekrar analiz edin.',
+      text: 'Very little text was found on the page. Some may be hidden in collapsed sections; open them and analyze again.',
     });
   }
 
@@ -112,7 +112,7 @@ export async function analyzeDocument(doc, llmCfg, opts = {}) {
         severity: c.severity,
         severityLabel: SEVERITY_LABELS[c.severity],
         confidence: c.confidence,
-        explanation_tr: c.explanation_tr,
+        explanation: c.explanation,
         quote: v.text, // DİKKAT: kaynak metinden kesilen orijinal parça, LLM metni değil
         modelQuote: c.quote,
         paragraph_id: v.pid,
@@ -127,7 +127,7 @@ export async function analyzeDocument(doc, llmCfg, opts = {}) {
     notes.push({
       kind: 'coverage',
       level: 'warn',
-      text: `Metnin ${chunks.length} parçasından ${failedChunks.length} tanesi analiz edilemedi (${failedChunks[0].error}). Bu bölümlerdeki maddeler raporda yok.`,
+      text: `${failedChunks.length} of the ${chunks.length} parts of the text could not be analyzed (${failedChunks[0].error}). Clauses in those parts are not in the report.`,
     });
   }
 
@@ -140,8 +140,8 @@ export async function analyzeDocument(doc, llmCfg, opts = {}) {
   for (const c of uncertain) {
     c.uncertainReasons = [];
     if (c.verification === 'fuzzy')
-      c.uncertainReasons.push(`Modelin alıntısı kaynakla birebir eşleşmedi (benzerlik %${Math.round((c.similarity || 0) * 100)}); gösterilen metin kaynaktaki en yakın parçadır.`);
-    if (c.confidence < LOW_CONFIDENCE) c.uncertainReasons.push(`Model bu maddeden emin değil (güven %${Math.round(c.confidence * 100)}).`);
+      c.uncertainReasons.push(`The model's quote did not match the source exactly (${Math.round((c.similarity || 0) * 100)}% similar); the text shown is the closest passage in the source.`);
+    if (c.confidence < LOW_CONFIDENCE) c.uncertainReasons.push(`The model is not sure about this clause (confidence ${Math.round(c.confidence * 100)}%).`);
   }
 
   // 6) Çapraz kontrol: kurallar güçlü sinyal buluyor ama model susuyorsa
@@ -165,29 +165,29 @@ export async function analyzeDocument(doc, llmCfg, opts = {}) {
     notes.push({
       kind: 'conflict',
       level: 'warn',
-      text: `Anahtar kelime taraması ${crossCheck.map((c) => c.categoryLabel).join(', ')} konusunda sinyal buldu ama model bu kategoride madde raporlamadı. Model kaçırmış olabilir ya da cümleler zararsız olabilir — aşağıdaki cümleleri kendiniz kontrol edin.`,
+      text: `The keyword scan found signals for ${crossCheck.map((c) => c.categoryLabel).join(', ')}, but the model reported no clause there. The model may have missed something, or the sentences may be harmless. Check the sentences below yourself.`,
     });
   }
 
   // 7) Belge türü / injection notları
   if (okChunks && legalVotes / okChunks < 0.5) {
-    notes.push({ kind: 'doctype', level: 'info', text: 'Model bu sayfanın bir kullanım koşulları/gizlilik/abonelik metni olmadığını düşünüyor. Sonuçlar anlamsız olabilir.' });
+    notes.push({ kind: 'doctype', level: 'info', text: 'The model thinks this page is not a terms, privacy or subscription text. The results may be meaningless.' });
   }
   const injCount = injection.removedVisible.length + injection.hiddenWithInstructions.length;
   if (injCount > 0) {
     notes.push({
       kind: 'injection',
       level: 'danger',
-      text: `Sayfada yapay zekâya yönelik ${injCount} gizli/şüpheli talimat bulundu ve analizden çıkarıldı. Sitenin bu metni neden eklediğini sorgulayın.`,
+      text: `Hidden or suspicious instructions aimed at an AI were found on the page (${injCount}) and removed from the analysis. Ask yourself why the site added them.`,
     });
   } else if (injection.modelReported) {
-    notes.push({ kind: 'injection', level: 'warn', text: 'Model metinde talimat benzeri ifadeler gördüğünü bildirdi; filtre bunları yakalamadı. Sonuçları dikkatle okuyun.' });
+    notes.push({ kind: 'injection', level: 'warn', text: 'The model reported instruction-like phrases that the filter did not catch. Read the results with care.' });
   }
   if (rejected.length) {
     notes.push({
       kind: 'rejected',
       level: 'info',
-      text: `Modelin ${rejected.length} iddiası, kaynak metinde alıntısı bulunamadığı veya şemaya uymadığı için reddedildi ve skora katılmadı.`,
+      text: `Claims by the model that were rejected and not scored, because the quote was not in the source or the claim broke the schema: ${rejected.length}.`,
     });
   }
 
@@ -206,7 +206,7 @@ export async function analyzeDocument(doc, llmCfg, opts = {}) {
     band,
     reliability,
     breakdown,
-    summary_tr: summarize(score, band, confident, uncertain),
+    summary: summarize(score, band, confident, uncertain),
     clauses: sortClauses(confident),
     uncertain: sortClauses(uncertain),
     crossCheck,
@@ -219,7 +219,7 @@ export async function analyzeDocument(doc, llmCfg, opts = {}) {
     paragraphs: clean, // vurgulama ve denetim için
   };
   if (!chunks.length) {
-    report.notes.unshift({ kind: 'coverage', level: 'danger', text: 'Analiz edilecek metin bulunamadı.' });
+    report.notes.unshift({ kind: 'coverage', level: 'danger', text: 'No text to analyze was found.' });
   }
   return report;
 }
@@ -232,7 +232,7 @@ async function analyzeChunk(chunk, i, n, doc, cfg, fetchImpl) {
   for (let attempt = 0; attempt < 2; attempt++) {
     let res;
     try {
-      const u = attempt === 0 ? user : `${user}\n\nÖNCEKİ YANITIN GEÇERSİZDİ: ${lastErr}. Yalnızca şemaya uyan JSON döndür.`;
+      const u = attempt === 0 ? user : `${user}\n\nYOUR PREVIOUS RESPONSE WAS INVALID: ${lastErr}. Return only JSON that follows the schema.`;
       res = await callLLM(cfg, { system: SYSTEM_PROMPT, user: u }, fetchImpl);
     } catch (e) {
       lastErr = e.message;
@@ -244,7 +244,7 @@ async function analyzeChunk(chunk, i, n, doc, cfg, fetchImpl) {
     }
     const data = parseModelJSON(res.raw);
     if (!data) {
-      lastErr = 'JSON ayrıştırılamadı';
+      lastErr = 'could not parse JSON';
       continue;
     }
     if (validateResponse(data)) {
@@ -258,7 +258,7 @@ async function analyzeChunk(chunk, i, n, doc, cfg, fetchImpl) {
     // Zarfta (kök seviye) hata varsa önce yeniden dene; yalnızca madde hataları varsa kurtar.
     const envelopeBroken = allErrs.some((e) => !e.instancePath.startsWith('/clauses/'));
     if (envelopeBroken && attempt === 0) {
-      lastErr = errs || 'şema hatası';
+      lastErr = errs || 'schema error';
       continue;
     }
     if (data && Array.isArray(data.clauses) && typeof data.is_legal_document === 'boolean') {
@@ -277,13 +277,13 @@ async function analyzeChunk(chunk, i, n, doc, cfg, fetchImpl) {
           ok: true,
           data: envelope,
           mode: res.mode,
-          droppedClauses: bad.map((c) => ({ category: c?.category, quote: String(c?.quote ?? ''), reason: 'şemaya uymuyor' })),
+          droppedClauses: bad.map((c) => ({ category: c?.category, quote: String(c?.quote ?? ''), reason: 'does not follow the schema' })),
         };
       }
     }
-    lastErr = errs || 'şema hatası';
+    lastErr = errs || 'schema error';
   }
-  return { ok: false, error: `şema doğrulaması başarısız: ${lastErr}` };
+  return { ok: false, error: `schema validation failed: ${lastErr}` };
 }
 
 function dedupe(list) {
@@ -314,26 +314,26 @@ function sortClauses(list) {
 
 function scoreReliability({ coverage, truncated, crossCheck, injCount, uncertain, shortText }) {
   const reasons = [];
-  if (shortText) reasons.push('incelenen metin çok kısa');
-  if (coverage < 1) reasons.push('metnin bir kısmı analiz edilemedi');
-  if (truncated) reasons.push('metin kesildi');
-  if (crossCheck.length) reasons.push('model ile anahtar kelime taraması çelişiyor');
-  if (injCount) reasons.push('sayfada manipülasyon girişimi var');
-  if (uncertain.length >= 2) reasons.push('birden fazla belirsiz madde var');
+  if (shortText) reasons.push('the analyzed text is very short');
+  if (coverage < 1) reasons.push('part of the text could not be analyzed');
+  if (truncated) reasons.push('the text was cut off');
+  if (crossCheck.length) reasons.push('the model and the keyword scan disagree');
+  if (injCount) reasons.push('the page contains a manipulation attempt');
+  if (uncertain.length >= 2) reasons.push('more than one clause is uncertain');
   const level = reasons.length === 0 ? 'high' : reasons.length === 1 && coverage >= 1 && !truncated ? 'medium' : 'low';
-  return { level, label: { high: 'Yüksek', medium: 'Orta', low: 'Düşük' }[level], reasons };
+  return { level, label: { high: 'High', medium: 'Medium', low: 'Low' }[level], reasons };
 }
 
 function summarize(score, band, confident, uncertain) {
   if (!confident.length && !uncertain.length) {
-    return `Doğrulanmış riskli madde bulunamadı (skor ${score}/100). Bu, metnin risksiz olduğu anlamına gelmez; yalnızca sistemin alıntıyla kanıtlayabildiği bir madde olmadığını gösterir.`;
+    return `No verified risky clause was found (score ${score}/100). This does not mean the text is free of risk; it only means there was no clause the system could prove with a quote.`;
   }
   const high = confident.filter((c) => c.severity === 'high');
   const cats = [...new Set(confident.map((c) => c.categoryLabel))];
-  let s = `Risk skoru ${score}/100 (${band.label.toLowerCase()}). Alıntıyla doğrulanmış ${confident.length} riskli madde bulundu`;
-  s += high.length ? `; bunların ${high.length} tanesi yüksek şiddetli.` : '.';
-  if (cats.length) s += ` Öne çıkan konular: ${cats.slice(0, 4).join(', ')}.`;
-  if (uncertain.length) s += ` Ayrıca ${uncertain.length} madde belirsiz olarak işaretlendi ve ayrıca gösteriliyor.`;
+  let s = `Risk score ${score}/100 (${band.label.toLowerCase()}). Risky clauses verified with a quote: ${confident.length}`;
+  s += high.length ? `, of which ${high.length} high severity.` : '.';
+  if (cats.length) s += ` Main topics: ${cats.slice(0, 4).join(', ')}.`;
+  if (uncertain.length) s += ` Uncertain clauses shown separately: ${uncertain.length}.`;
   return s;
 }
 

@@ -28,7 +28,7 @@ if (!window.__tosGuard) {
           case 'tg:ping':
             return { ok: true };
           default:
-            return { ok: false, error: 'bilinmeyen mesaj' };
+            return { ok: false, error: 'unknown message' };
         }
       };
       run().then(sendResponse, (e) => sendResponse({ ok: false, error: String(e?.message || e) }));

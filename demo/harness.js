@@ -6,11 +6,11 @@ import { mountPanel } from '../src/extension/ui/panel.js';
 import { analyzeDocument } from '../src/core/analyze.js';
 
 const PAGES = [
-  ['pages/akis-abonelik.html', 'Akış+ abonelik koşulları (kurgusal)'],
-  ['pages/akis-injection.html', 'Akış+ + gizli talimatlar (injection testi)'],
-  ['pages/kampanya-belirsiz.html', 'Muğlak kampanya metni'],
-  ['pages/real/spotify.html', 'Spotify Terms of Use (gerçek metin)'],
-  ['pages/real/twitch.html', 'Twitch Terms of Service (gerçek metin)'],
+  ['pages/akis-abonelik.html', 'Akış+ subscription terms (fictional)'],
+  ['pages/akis-injection.html', 'Akış+ with hidden instructions (injection test)'],
+  ['pages/kampanya-belirsiz.html', 'Vague campaign text'],
+  ['pages/real/spotify.html', 'Spotify Terms of Use (real text)'],
+  ['pages/real/twitch.html', 'Twitch Terms of Service (real text)'],
 ];
 
 const qs = new URLSearchParams(location.search);
@@ -28,7 +28,7 @@ sel.value = qs.get('page') || PAGES[0][0];
 const frame = document.getElementById('site');
 const modeEl = document.getElementById('mode');
 const renderMode = () => {
-  modeEl.textContent = isMock() ? 'MOCK LLM (kayıtlı yanıt)' : `CANLI LLM: ${cfg.model}`;
+  modeEl.textContent = isMock() ? 'MOCK LLM (recorded response)' : `LIVE LLM: ${cfg.model}`;
   modeEl.className = `mode ${isMock() ? 'mock' : 'live'}`;
 };
 renderMode();

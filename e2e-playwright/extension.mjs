@@ -44,7 +44,7 @@ else {
 const hl = await opts.evaluate((tabId) => new Promise((res) => {
   const port = chrome.runtime.connect({ name: 'tos-guard-panel' });
   port.onMessage.addListener((m) => res(m));
-  port.postMessage({ id: 2, type: 'highlight', tabId, quote: 'Ödenen ücretler, yürürlükteki mevzuatın zorunlu kıldığı haller dışında iade edilmez' });
+  port.postMessage({ id: 2, type: 'highlight', tabId, quote: 'Fees paid are non-refundable except where required by applicable law' });
 }), tabId);
 console.log('highlight', JSON.stringify(hl));
 await page.bringToFront();

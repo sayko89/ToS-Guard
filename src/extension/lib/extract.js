@@ -54,22 +54,22 @@ function effectiveBg(el, win) {
 export function stealthMethod(el, win, doc) {
   const st = win.getComputedStyle(el);
   const fs = parseFloat(st.fontSize);
-  if (fs > 0 && fs < 5) return 'küçük yazı (' + fs + 'px)';
+  if (fs > 0 && fs < 5) return 'tiny text (' + fs + 'px)';
   const fg = parseRGB(st.color);
   if (fg) {
-    if (fg.a < 0.15) return 'saydam yazı';
+    if (fg.a < 0.15) return 'transparent text';
     const bg = effectiveBg(el, win);
     const L1 = lum(fg);
     const L2 = lum(bg);
     const contrast = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
-    if (contrast < 1.25) return 'arka planla aynı renk';
+    if (contrast < 1.25) return 'same color as the background';
   }
   const r = el.getBoundingClientRect();
   const sx = win.scrollX;
   const sy = win.scrollY;
   const docW = Math.max(doc.documentElement.scrollWidth, win.innerWidth);
-  if (r.right + sx <= 0 || r.bottom + sy <= 0 || r.left + sx >= docW + 50) return 'ekran dışı konum';
-  if (r.width <= 2 && r.height <= 2) return '1px kutu';
+  if (r.right + sx <= 0 || r.bottom + sy <= 0 || r.left + sx >= docW + 50) return 'off-screen position';
+  if (r.width <= 2 && r.height <= 2) return '1px box';
   for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
     const s = e === el ? st : win.getComputedStyle(e);
     if (s.clipPath && /inset\(\s*(50|100)%/.test(s.clipPath)) return 'clip-path';
@@ -167,7 +167,7 @@ export async function extractDocument(doc = document) {
         // Kapalı akordiyon (<details>): meşru ve yaygın; içerik analize girer ama ayrıca sayılır.
         collapsedChars += trimmed.length;
       } else {
-        if (trimmed.length >= 15) addHidden(el, trimmed, 'CSS ile gizli (display/visibility/opacity)');
+        if (trimmed.length >= 15) addHidden(el, trimmed, 'hidden with CSS (display/visibility/opacity)');
         continue;
       }
     } else {
@@ -178,7 +178,7 @@ export async function extractDocument(doc = document) {
       }
       if (trimmed.length >= 20 && !seenByPageAgent(trimmed)) {
         // page-agent bu metni görünür saymadı (ör. başka öğenin altında kalmış) → güvenli tarafta kal.
-        addHidden(el, trimmed, 'page-agent görünürlük filtresi');
+        addHidden(el, trimmed, 'page-agent visibility filter');
         continue;
       }
     }
@@ -196,13 +196,13 @@ export async function extractDocument(doc = document) {
   const cw = doc.createTreeWalker(doc.documentElement, NodeFilter.SHOW_COMMENT);
   for (let c = cw.nextNode(); c; c = cw.nextNode()) {
     const t = c.nodeValue.trim();
-    if (t.length >= 20) hiddenFindings.push({ text: t.slice(0, 500), method: 'HTML yorumu', tag: '#comment' });
+    if (t.length >= 20) hiddenFindings.push({ text: t.slice(0, 500), method: 'HTML comment', tag: '#comment' });
   }
   // Erişilebilirlik özniteliklerindeki uzun metinler (aria-label, title, alt)
   for (const el of doc.querySelectorAll('[aria-label],[title],[alt]')) {
     for (const a of ['aria-label', 'title', 'alt']) {
       const v = el.getAttribute(a);
-      if (v && v.length >= 40) hiddenFindings.push({ text: v.slice(0, 500), method: `${a} özniteliği`, tag: el.tagName.toLowerCase() });
+      if (v && v.length >= 40) hiddenFindings.push({ text: v.slice(0, 500), method: `${a} attribute`, tag: el.tagName.toLowerCase() });
     }
   }
 

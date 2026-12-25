@@ -36,10 +36,10 @@ for (const f of readdirSync(`${root}eval/data`).filter((f) => f.endsWith('.md'))
   const name = f.replace('.md', '');
   const paras = markdownToParagraphs(readFileSync(`${root}eval/data/${f}`, 'utf8'));
   const body = paras.map((p) => (p.length < 90 && !/[.:;]$/.test(p) ? `<h2>${esc(p)}</h2>` : `<p>${esc(p)}</p>`)).join('\n');
-  const title = `${name[0].toUpperCase()}${name.slice(1)} Terms of Service (Open Terms Archive kopyası)`;
+  const title = `${name[0].toUpperCase()}${name.slice(1)} Terms of Service (Open Terms Archive copy)`;
   writeFileSync(
     `${root}demo/pages/real/${name}.html`,
-    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title><style>body{font:15px/1.6 Georgia,serif;max-width:760px;margin:0 auto;padding:24px;color:#222;background:#fff}h2{font-size:18px;margin-top:24px}</style></head><body>\n<!-- Kaynak: github.com/OpenTermsArchive/pga-versions @ ${commit} — ${name} -->\n<h1>${esc(title)}</h1>\n${body}\n</body></html>\n`,
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title><style>body{font:15px/1.6 Georgia,serif;max-width:760px;margin:0 auto;padding:24px;color:#222;background:#fff}h2{font-size:18px;margin-top:24px}</style></head><body>\n<!-- Source: github.com/OpenTermsArchive/pga-versions @ ${commit} — ${name} -->\n<h1>${esc(title)}</h1>\n${body}\n</body></html>\n`,
   );
 }
 console.log('build ok →', ext);

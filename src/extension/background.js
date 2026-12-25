@@ -14,7 +14,7 @@ chrome.runtime.onMessage.addListener((msg, sender) => {
     detected.set(sender.tab.id, { title: msg.title, url: sender.tab.url });
     chrome.action.setBadgeText({ tabId: sender.tab.id, text: '!' });
     chrome.action.setBadgeBackgroundColor({ tabId: sender.tab.id, color: '#d9480f' });
-    chrome.action.setTitle({ tabId: sender.tab.id, title: 'ToS Guard: bu sayfa bir sözleşme/politika metni gibi görünüyor — analiz için tıklayın' });
+    chrome.action.setTitle({ tabId: sender.tab.id, title: 'ToS Guard: this page looks like a contract or policy text. Click to analyze it.' });
     chrome.runtime.sendMessage({ type: 'tg:context-changed', tabId: sender.tab.id }).catch(() => {});
   }
 });
@@ -39,7 +39,7 @@ async function ensureAgent(tabId) {
 async function send(tabId, msg) {
   await ensureAgent(tabId);
   const r = await chrome.tabs.sendMessage(tabId, msg);
-  if (!r?.ok) throw new Error(r?.error || 'Sayfadan yanıt alınamadı');
+  if (!r?.ok) throw new Error(r?.error || 'No response from the page');
   return r.data;
 }
 
@@ -81,7 +81,7 @@ chrome.runtime.onConnect.addListener((port) => {
           reply({ ok: true, data: await send(msg.tabId, { type: 'tg:highlight', quote: msg.quote }) });
           break;
         default:
-          reply({ ok: false, error: 'bilinmeyen istek' });
+          reply({ ok: false, error: 'unknown request' });
       }
     } catch (e) {
       reply({ ok: false, error: String(e?.message || e) });

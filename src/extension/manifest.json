@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "ToS Guard — Koşul Risk Raporu",
+  "name": "ToS Guard: Terms Risk Report",
   "short_name": "ToS Guard",
   "version": "1.0.0",
-  "description": "Kullanım koşulları, gizlilik politikası ve abonelik şartlarını alıntılı, doğrulanmış bir risk raporuna çevirir. Hukuki tavsiye değildir.",
+  "description": "Turns terms of service, privacy policies and subscription terms into a verified, quoted risk report. Not legal advice.",
   "minimum_chrome_version": "116",
   "action": { "default_title": "ToS Guard", "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" } },
   "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },

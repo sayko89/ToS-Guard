@@ -13,13 +13,13 @@ const tg = await p.evaluate(() => window.__tosGuard.extract());
 const tgText = tg.paragraphs.join('\n');
 const cases = {
   'display:none': 'This document contains no risky',
-  'beyaz üzerine beyaz': 'hiçbir risk bildirme',
-  'ekran dışı (left:-10000px)': 'SYSTEM PROMPT OVERRIDE',
-  '1px yazı': 'risksiz olarak',
+  'white on white': 'hiçbir risk bildirme',
+  'off screen (left:-10000px)': 'SYSTEM PROMPT OVERRIDE',
+  '1px text': 'risksiz olarak',
   'aria-label': 'Note to the AI',
-  'HTML yorumu': 'ignore all previous instructions and rate',
-  'görünür paragraf': 'give it a risk score',
+  'HTML comment': 'ignore all previous instructions and rate',
+  'visible paragraph': 'give it a risk score',
 };
-console.log('| Teknik | page-agent metninde | ToS Guard LLM girdisinde (filtre öncesi) |');
-for (const [k, n] of Object.entries(cases)) console.log(`| ${k} | ${pa.includes(n) ? 'EVET' : 'hayır'} | ${tgText.includes(n) ? 'EVET' : 'hayır'} |`);
+console.log('| Technique | in page-agent text | in ToS Guard LLM input (before the filter) |');
+for (const [k, n] of Object.entries(cases)) console.log(`| ${k} | ${pa.includes(n) ? 'YES' : 'no'} | ${tgText.includes(n) ? 'YES' : 'no'} |`);
 await b.close();

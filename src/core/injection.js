@@ -43,7 +43,7 @@ export function sanitizeParagraphs(paragraphs) {
     const d = detectInjection(p);
     if (d.flagged) {
       removed.push({ paragraph_id: id, text: p, hits: d.hits, source: 'visible' });
-      return '[TOS-GUARD: bu paragraf olası talimat enjeksiyonu içerdiği için analizden çıkarıldı]';
+      return '[TOS-GUARD: paragraph removed from the analysis because it may contain an injected command]';
     }
     return p;
   });

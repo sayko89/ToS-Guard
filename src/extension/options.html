@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>ToS Guard — Ayarlar</title>
+    <title>ToS Guard — Settings</title>
     <link rel="stylesheet" href="panel.css" />
     <style>
       label { display: block; font-weight: 600; margin: 14px 0 4px; }
@@ -12,21 +12,21 @@
   </head>
   <body>
     <div id="app">
-      <header class="top"><div class="brand"><span class="logo">§</span><span>ToS Guard — Ayarlar</span></div></header>
-      <div class="disclaimer"><strong>⚖ Uyarı:</strong> ToS Guard hukuki tavsiye vermez. Raporlar otomatik bir ön incelemedir.</div>
+      <header class="top"><div class="brand"><span class="logo">§</span><span>ToS Guard — Settings</span></div></header>
+      <div class="disclaimer"><strong>⚖ Notice:</strong> ToS Guard does not give legal advice. Reports are an automated first review.</div>
       <form id="f" class="card">
-        <label for="baseURL">LLM API adresi (OpenAI uyumlu)</label>
+        <label for="baseURL">LLM API address (OpenAI-compatible)</label>
         <input id="baseURL" type="url" required />
-        <div class="hint">Örn. https://api.openai.com/v1 · https://openrouter.ai/api/v1 · https://dashscope-intl.aliyuncs.com/compatible-mode/v1 · https://generativelanguage.googleapis.com/v1beta/openai (Gemini) · http://localhost:11434/v1 (Ollama)</div>
+        <div class="hint">E.g. https://api.openai.com/v1 · https://openrouter.ai/api/v1 · https://dashscope-intl.aliyuncs.com/compatible-mode/v1 · https://generativelanguage.googleapis.com/v1beta/openai (Gemini) · http://localhost:11434/v1 (Ollama)</div>
         <label for="model">Model</label>
         <input id="model" type="text" required />
-        <div class="hint">JSON şema (structured outputs) destekleyen bir model önerilir; desteklemeyenlerde JSON moduna düşülür.</div>
-        <label for="apiKey">API anahtarı</label>
+        <div class="hint">A model that supports JSON schema (structured outputs) is recommended; otherwise JSON mode is used.</div>
+        <label for="apiKey">API key</label>
         <input id="apiKey" type="password" autocomplete="off" />
-        <div class="hint">Anahtar yalnızca bu tarayıcıda (chrome.storage.local) saklanır ve yalnızca arka plan betiğinden, yukarıdaki adrese gönderilir. Analiz edilen sayfalar anahtara erişemez. page-agent'in demo LLM'i kullanılmaz.</div>
-        <label><input id="autoAnalyze" type="checkbox" /> Sözleşme sayfası tanındığında otomatik analiz et</label>
-        <div class="hint">Kapalıyken sayfa metni siz "Analiz et" diyene kadar LLM'e gönderilmez.</div>
-        <div class="row"><button class="primary" type="submit">Kaydet</button><span id="status" class="small muted"></span></div>
+        <div class="hint">The key is stored only in this browser (chrome.storage.local) and is sent only by the background script, to the address above. Analyzed pages cannot access it. page-agent's demo LLM is not used.</div>
+        <label><input id="autoAnalyze" type="checkbox" /> Analyze automatically when a terms page is recognized</label>
+        <div class="hint">When off, the page text is not sent to the LLM until you press "Analyze the terms".</div>
+        <div class="row"><button class="primary" type="submit">Save</button><span id="status" class="small muted"></span></div>
       </form>
     </div>
     <script src="options.js"></script>

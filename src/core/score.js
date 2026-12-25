@@ -32,7 +32,7 @@ export function computeScore(clauses) {
 }
 
 export function band(score) {
-  if (score >= 60) return { key: 'high', label: 'Yüksek risk' };
-  if (score >= 30) return { key: 'medium', label: 'Orta risk' };
-  return { key: 'low', label: 'Düşük risk' };
+  if (score >= 60) return { key: 'high', label: 'High risk' };
+  if (score >= 30) return { key: 'medium', label: 'Medium risk' };
+  return { key: 'low', label: 'Low risk' };
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <title>ToS Guard — Demo Harness</title>
@@ -19,11 +19,11 @@
   <body>
     <div class="bar">
       <strong>ToS Guard demo</strong>
-      <label>Sayfa: <select id="page" data-cy="page-select"></select></label>
+      <label>Page: <select id="page" data-cy="page-select"></select></label>
       <span id="mode" class="mode" data-cy="llm-mode"></span>
-      <span id="cfg"><input id="cBase" placeholder="baseURL" size="28" /><input id="cModel" placeholder="model" size="14" /><input id="cKey" type="password" placeholder="API anahtarı" size="14" /><button id="cSave">Uygula</button></span>
+      <span id="cfg"><input id="cBase" placeholder="baseURL" size="28" /><input id="cModel" placeholder="model" size="14" /><input id="cKey" type="password" placeholder="API key" size="14" /><button id="cSave">Apply</button></span>
     </div>
-    <iframe id="site" title="İncelenen sayfa" data-cy="site"></iframe>
+    <iframe id="site" title="Page under review" data-cy="site"></iframe>
     <div id="panel"><div id="app"></div></div>
     <script src="../dist/demo/harness.js"></script>
   </body>

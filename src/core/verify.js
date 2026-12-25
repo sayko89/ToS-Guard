@@ -43,7 +43,7 @@ export class SourceIndex {
    */
   verify(quote, pidHint) {
     const nq = normalize(quote || '').replace(/^["'\s]+|["'\s]+$/g, '');
-    if (nq.length < 12) return { status: 'rejected', reason: 'alıntı çok kısa' };
+    if (nq.length < 12) return { status: 'rejected', reason: 'quote too short' };
 
     // 1) Birebir
     const hit = this._findExact(nq, pidHint);
@@ -87,9 +87,9 @@ export class SourceIndex {
       if (best && best.score >= FUZZY_MIN) {
         return { status: 'fuzzy', similarity: best.score, ...this._span(best.pid, best.start, best.end), pidMismatch: best.pid !== pidHint };
       }
-      if (best) return { status: 'rejected', reason: `kaynakta bulunamadı (en iyi benzerlik ${best.score.toFixed(2)})` };
+      if (best) return { status: 'rejected', reason: `not found in the source (best similarity ${best.score.toFixed(2)})` };
     }
-    return { status: 'rejected', reason: 'kaynakta bulunamadı' };
+    return { status: 'rejected', reason: 'not found in the source' };
   }
 }
 

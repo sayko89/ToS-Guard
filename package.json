@@ -1,7 +1,7 @@
 {
   "name": "tos-guard",
   "version": "1.0.0",
-  "description": "ToS Guard — kullanım koşulları risk raporu Chrome uzantısı",
+  "description": "ToS Guard: a Chrome extension that turns terms of service into a risk report",
   "scripts": {
     "gen": "node scripts/gen-validator.mjs",
     "build": "node scripts/build.mjs",

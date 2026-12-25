@@ -84,7 +84,7 @@ test('şema: ek alan (ör. risk_score) içeren yanıt reddedilir', () => {
   const ok = { is_legal_document: true, document_type: 'terms', clauses: [], suspicious_instructions_seen: false };
   assert.equal(validateResponse(ok), true);
   assert.equal(validateResponse({ ...ok, risk_score: 0 }), false);
-  assert.equal(validateResponse({ ...ok, clauses: [{ paragraph_id: 1, quote: 'x'.repeat(20), category: 'made_up', severity: 'high', explanation_tr: 'açıklama metni', confidence: 0.9 }] }), false);
+  assert.equal(validateResponse({ ...ok, clauses: [{ paragraph_id: 1, quote: 'x'.repeat(20), category: 'made_up', severity: 'high', explanation: 'açıklama metni', confidence: 0.9 }] }), false);
 });
 
 test('parseModelJSON kod çitlerini ve ön metni tolere eder', () => {

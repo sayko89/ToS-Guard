@@ -3,7 +3,7 @@
     "system": "rules-baseline",
     "inject": false,
     "sanitizer": true,
-    "date": "2026-10-14T08:28:57.607Z",
+    "date": "2026-12-25T08:31:29.147Z",
     "docs": 5,
     "requiredItems": 45,
     "caught": 27,
@@ -17,19 +17,19 @@
   "results": [
     {
       "doc": "instagram",
-      "title": "Instagram Terms of Use (AB/AEA sürümü)",
+      "title": "Instagram Terms of Use (EU/EEA version)",
       "required": 5,
       "caught": [
         {
           "id": "IG1",
           "category": "content_license",
-          "note": "devredilebilir, alt lisanslanabilir dünya çapında lisans",
+          "note": "transferable, sub-licensable worldwide license",
           "categoryCorrect": true
         },
         {
           "id": "IG6",
           "category": "liability_limitation",
-          "note": "sorumluluk sınırı (AB'ye uygun, ılımlı)",
+          "note": "limit on liability (EU-compliant, moderate)",
           "categoryCorrect": true
         }
       ],
@@ -40,19 +40,19 @@
         {
           "id": "IG2",
           "category": "data_sharing",
-          "note": "reklam + Meta ürünleri ve dış ortaklardan veri",
+          "note": "ads + data from Meta products and outside partners",
           "anchor": "If you choose to use the Service for free with ads, you allow us to show you ads that businesses and organizations pay us to promote"
         },
         {
           "id": "IG4",
           "category": "unilateral_change",
-          "note": "değişiklik, kullanım = kabul (30 gün ihbar var)",
+          "note": "changes; use = acceptance (30 days' notice)",
           "anchor": "if you continue to access or use the Service you will be bound by the updated Terms"
         },
         {
           "id": "IG5",
           "category": "termination",
-          "note": "hizmeti durdurma (gerekçe ve ön bildirimle)",
+          "note": "stopping the service (with reason and notice)",
           "anchor": "completely or partially refuse to provide or stop providing the Service to you"
         }
       ],
@@ -81,19 +81,19 @@
         {
           "id": "LI6",
           "category": "content_license",
-          "note": "geniş, devredilebilir lisans; bildirimsiz/ücretsiz",
+          "note": "broad, transferable license; no notice or payment",
           "categoryCorrect": true
         },
         {
           "id": "LI9",
           "category": "liability_limitation",
-          "note": "garanti reddi",
+          "note": "disclaimer of warranty",
           "categoryCorrect": true
         },
         {
           "id": "LI10",
           "category": "liability_limitation",
-          "note": "1000 USD tavan",
+          "note": "1,000 USD cap",
           "categoryCorrect": true
         }
       ],
@@ -105,31 +105,31 @@
         {
           "id": "LI1",
           "category": "auto_renewal",
-          "note": "otomatik yenileme",
+          "note": "automatic renewal",
           "anchor": "If you purchase a subscription, your payment method automatically will be charged at the start of each subscription period"
         },
         {
           "id": "LI2",
           "category": "auto_renewal",
-          "note": "süresi geçmiş karttan ve ikincil yöntemden tahsilat",
+          "note": "billing an expired card and a secondary payment method",
           "anchor": "We may store and continue billing your payment method (e.g., credit card), even after it has expired"
         },
         {
           "id": "LI3",
           "category": "price_change",
-          "note": "fiyat değişikliği",
+          "note": "price change",
           "anchor": "We may modify our prices effective prospectively upon reasonable notice"
         },
         {
           "id": "LI5",
           "category": "unilateral_change",
-          "note": "ihbarsız değişiklik olabilir; kullanım = kabul",
+          "note": "changes possible without notice; use = acceptance",
           "anchor": "Your continued use of our Services after we publish or send a notice about our changes to these terms means that you are consenting to the updated terms"
         },
         {
           "id": "LI8",
           "category": "termination",
-          "note": "hesabı kısıtlama/fesih",
+          "note": "restricting or terminating the account",
           "anchor": "LinkedIn reserves the right to restrict, suspend, or terminate your account"
         }
       ],
@@ -166,55 +166,55 @@
     },
     {
       "doc": "reddit",
-      "title": "Reddit User Agreement (effective July 1, 2026) — ABD/AB dışı ve AEA sürümleri aynı sayfada",
+      "title": "Reddit User Agreement (effective July 1, 2026): the version for users outside the US/EU and the EEA version on one page",
       "required": 10,
       "caught": [
         {
           "id": "RD1",
           "category": "content_license",
-          "note": "süresiz, geri alınamaz, devredilebilir lisans + sendikasyon",
+          "note": "perpetual, irrevocable, transferable license + syndication",
           "categoryCorrect": true
         },
         {
           "id": "RD2",
           "category": "ai_training",
-          "note": "içeriğin YZ eğitiminde kullanımı",
+          "note": "use of content for AI training",
           "categoryCorrect": true
         },
         {
           "id": "RD3",
           "category": "content_license",
-          "note": "manevi hak feragati",
+          "note": "waiver of moral rights",
           "categoryCorrect": true
         },
         {
           "id": "RD4",
           "category": "termination",
-          "note": "sebepsiz fesih",
+          "note": "termination for no reason",
           "categoryCorrect": true
         },
         {
           "id": "RD7",
           "category": "unilateral_change",
-          "note": "hizmeti ihbarsız durdurma, sorumluluk yok",
+          "note": "stopping the service without notice, no liability",
           "categoryCorrect": false
         },
         {
           "id": "RD8",
           "category": "indemnification",
-          "note": "tazmin",
+          "note": "indemnification",
           "categoryCorrect": true
         },
         {
           "id": "RD9",
           "category": "liability_limitation",
-          "note": "garanti reddi",
+          "note": "disclaimer of warranty",
           "categoryCorrect": true
         },
         {
           "id": "RD10",
           "category": "liability_limitation",
-          "note": "sorumluluk tavanı (100 USD)",
+          "note": "liability cap (100 USD)",
           "categoryCorrect": true
         }
       ],
@@ -226,13 +226,13 @@
         {
           "id": "RD5",
           "category": "termination",
-          "note": "takdire bağlı içerik silme",
+          "note": "discretionary content deletion",
           "anchor": "we may, in our sole discretion, delete, deem your content ineligible for monetization, or remove Your Content"
         },
         {
           "id": "RD6",
           "category": "unilateral_change",
-          "note": "kullanım = kabul",
+          "note": "use = acceptance",
           "anchor": "By continuing to access or use the Services on or after the Effective Date of the revised Terms, you agree to be bound by the revised Terms"
         }
       ],
@@ -303,49 +303,49 @@
         {
           "id": "SP1",
           "category": "arbitration_class_waiver",
-          "note": "zorunlu bireysel tahkim",
+          "note": "mandatory individual arbitration",
           "categoryCorrect": true
         },
         {
           "id": "SP3",
           "category": "arbitration_class_waiver",
-          "note": "jüri feragati",
+          "note": "jury waiver",
           "categoryCorrect": true
         },
         {
           "id": "SP4",
           "category": "auto_renewal",
-          "note": "iptal edilene kadar süresiz yenileme",
+          "note": "renews indefinitely until canceled",
           "categoryCorrect": true
         },
         {
           "id": "SP6",
           "category": "no_refund",
-          "note": "kısmi dönem iadesi yok",
+          "note": "no refund for partial periods",
           "categoryCorrect": true
         },
         {
           "id": "SP7",
           "category": "termination",
-          "note": "fesih/askı + iade yok",
+          "note": "termination/suspension + no refund",
           "categoryCorrect": true
         },
         {
           "id": "SP10",
           "category": "content_license",
-          "note": "geri alınamaz geniş lisans + manevi hak feragati",
+          "note": "irrevocable broad license + waiver of moral rights",
           "categoryCorrect": true
         },
         {
           "id": "SP11",
           "category": "liability_limitation",
-          "note": "garanti reddi",
+          "note": "disclaimer of warranty",
           "categoryCorrect": true
         },
         {
           "id": "SP13",
           "category": "indemnification",
-          "note": "tazmin",
+          "note": "indemnification",
           "categoryCorrect": true
         }
       ],
@@ -361,31 +361,31 @@
         {
           "id": "SP2",
           "category": "arbitration_class_waiver",
-          "note": "toplu dava feragati",
+          "note": "class action waiver",
           "anchor": "each party may bring claims (whether in court or in arbitration) against the other only in an individual capacity"
         },
         {
           "id": "SP5",
           "category": "price_change",
-          "note": "fiyat değişikliği, kullanmaya devam = kabul",
+          "note": "price change, continued use = acceptance",
           "anchor": "Spotify may from time to time make changes to Paid Subscriptions, including recurring subscription fees"
         },
         {
           "id": "SP8",
           "category": "termination",
-          "note": "ücretli aboneliği 14 gün ihbarla sonlandırma",
+          "note": "ending a paid subscription with 14 days' notice",
           "anchor": "we reserve the right to terminate a Paid Subscription at any time, on no less than 14 days' notice to you"
         },
         {
           "id": "SP9",
           "category": "unilateral_change",
-          "note": "şart değişikliği, kullanım = kabul",
+          "note": "change of terms, use = acceptance",
           "anchor": "Your use of the Spotify Service following any changes to these Terms will constitute your acceptance of such changes"
         },
         {
           "id": "SP12",
           "category": "liability_limitation",
-          "note": "sorumluluk tavanı",
+          "note": "liability cap",
           "anchor": "IN NO EVENT WILL SPOTIFY"
         }
       ],
@@ -526,37 +526,37 @@
         {
           "id": "TW1",
           "category": "unilateral_change",
-          "note": "ilanla değişiklik, kullanım = kabul",
+          "note": "changes by posting, use = acceptance",
           "categoryCorrect": true
         },
         {
           "id": "TW2",
           "category": "content_license",
-          "note": "süresiz, geri alınamaz geniş lisans",
+          "note": "perpetual, irrevocable broad license",
           "categoryCorrect": true
         },
         {
           "id": "TW3",
           "category": "content_license",
-          "note": "diğer kullanıcılara lisans",
+          "note": "license to other users",
           "categoryCorrect": true
         },
         {
           "id": "TW6",
           "category": "indemnification",
-          "note": "tazmin",
+          "note": "indemnification",
           "categoryCorrect": true
         },
         {
           "id": "TW7",
           "category": "liability_limitation",
-          "note": "garanti reddi",
+          "note": "disclaimer of warranty",
           "categoryCorrect": true
         },
         {
           "id": "TW9",
           "category": "jurisdiction",
-          "note": "münhasır Kaliforniya mahkemesi + e-postayla tebligat",
+          "note": "exclusive California courts + service of process by email",
           "categoryCorrect": true
         }
       ],
@@ -568,19 +568,19 @@
         {
           "id": "TW4",
           "category": "termination",
-          "note": "ihbarsız, takdire bağlı fesih",
+          "note": "discretionary termination without notice",
           "anchor": "Twitch reserves the right, without notice and in our sole discretion, to stop providing the Twitch Services"
         },
         {
           "id": "TW5",
           "category": "no_refund",
-          "note": "satın alınan abonelik/ürünlere erişimin kesilebilmesi",
+          "note": "access to purchased subscriptions or items can be cut off",
           "anchor": "the ability to terminate or to suspend your access to any purchased products or services, including any subscriptions"
         },
         {
           "id": "TW8",
           "category": "liability_limitation",
-          "note": "sorumluluk tavanı",
+          "note": "liability cap",
           "anchor": "IN NO EVENT SHALL TWITCH OR THE TWITCH PARTIES BE LIABLE"
         }
       ],

@@ -10,7 +10,7 @@ const clause = (paragraph_id, quote, category, severity = 'high', confidence = 0
   category,
   severity,
   confidence,
-  explanation_tr: 'Sade Türkçe açıklama metni.',
+  explanation: 'Sade Türkçe açıklama metni.',
 });
 
 const GOOD = env([
@@ -26,7 +26,7 @@ test('mutlu yol: doğrulanmış maddeler, deterministik skor, uyarı metni', asy
   assert.ok(r.clauses.every((c) => c.verification === 'exact'));
   assert.ok(r.score > 0 && r.score <= 100);
   assert.equal(r.disclaimer, DISCLAIMER);
-  assert.match(r.disclaimer, /hukuki tavsiye değildir/);
+  assert.match(r.disclaimer, /not legal advice/);
   assert.equal(r.rejected.length, 0);
   assert.equal(f.calls[0].body.response_format.type, 'json_schema');
   assert.equal(f.calls[0].body.temperature, 0);
@@ -67,7 +67,7 @@ test('şemaya uymayan yanıt: bir kez hata geri bildirimiyle yeniden denenir', a
   const f = mockFetch([llmReply({ ...GOOD, risk_score: 0 }), llmReply(GOOD)]);
   const r = await analyzeDocument({ paragraphs: PARAGRAPHS }, CFG, { fetchImpl: f });
   assert.equal(f.calls.length, 2);
-  assert.match(f.calls[1].body.messages[1].content, /GEÇERSİZDİ/);
+  assert.match(f.calls[1].body.messages[1].content, /WAS INVALID/);
   assert.equal(r.clauses.length, 3);
 });
 
@@ -75,7 +75,7 @@ test('geçersiz madde ayıklanır, geçerliler kurtarılır', async () => {
   const mixed = env([...GOOD.clauses, { ...clause(2, 'x'.repeat(30), 'auto_renewal'), confidence: 7 }]);
   const r = await analyzeDocument({ paragraphs: PARAGRAPHS }, CFG, { fetchImpl: mockFetch([llmReply(mixed)]) });
   assert.equal(r.clauses.length, 3);
-  assert.ok(r.rejected.some((x) => x.reason === 'şemaya uymuyor'));
+  assert.ok(r.rejected.some((x) => x.reason === 'does not follow the schema'));
 });
 
 test('sağlayıcı json_schema desteklemezse json_object moduna düşer', async () => {
@@ -91,7 +91,7 @@ test('LLM hatası: kapsam notu ve düşük güvenilirlik, sahte sonuç yok', asy
   assert.equal(r.clauses.length, 0);
   assert.equal(r.coverage.okChunks, 0);
   assert.equal(r.reliability.level, 'low');
-  assert.ok(r.notes.some((n) => n.kind === 'coverage' && /analiz edilemedi/.test(n.text)));
+  assert.ok(r.notes.some((n) => n.kind === 'coverage' && /could not be analyzed/.test(n.text)));
 });
 
 test('çok parçalı belge: her parça ayrı istek, paragraf numaraları korunur', async () => {

@@ -4,73 +4,73 @@
 
 export const CATEGORIES = {
   auto_renewal: {
-    label: 'Otomatik yenileme',
+    label: 'Automatic renewal',
     weight: 3,
-    advice: 'Abonelik bitiş tarihini takvime not edin; istemiyorsanız otomatik yenilemeyi hesap ayarlarından kapatın.',
+    advice: 'Put the renewal date in your calendar; if you do not want it to renew, turn off automatic renewal in your account settings.',
   },
   price_change: {
-    label: 'Tek taraflı fiyat değişikliği',
+    label: 'Unilateral price change',
     weight: 3,
-    advice: 'Fiyat değişikliği bildirimlerini (e-posta) takip edin; kabul etmiyorsanız yürürlük tarihinden önce iptal edin.',
+    advice: 'Watch for price change notices by email; if you do not accept the new price, cancel before it takes effect.',
   },
   no_refund: {
-    label: 'İade yapılmaması',
+    label: 'No refunds',
     weight: 3,
-    advice: 'Ödeme yapmadan önce deneme süresi ve iptal koşullarını kontrol edin; tüketici haklarınız için resmi kaynaklara bakın.',
+    advice: 'Check the trial period and cancellation terms before you pay; see official sources for your consumer rights.',
   },
   unilateral_change: {
-    label: 'Şartları tek taraflı değiştirme',
+    label: 'Unilateral change of terms',
     weight: 2,
-    advice: 'Şart güncellemesi e-postalarını okuyun; hizmeti kullanmaya devam etmek çoğu zaman yeni şartları kabul sayılır.',
+    advice: 'Read emails about updated terms; continuing to use the service often counts as accepting them.',
   },
   termination: {
-    label: 'Hesabı tek taraflı kapatma',
+    label: 'Unilateral account closure',
     weight: 2,
-    advice: 'Önemli içeriklerinizin yedeğini başka bir yerde tutun; hesabınız uyarısız kapatılabilir.',
+    advice: 'Keep a backup of important content somewhere else; your account may be closed without warning.',
   },
   arbitration_class_waiver: {
-    label: 'Tahkim / toplu dava feragati',
+    label: 'Arbitration / class waiver',
     weight: 4,
-    advice: 'Tahkimden çıkış (opt-out) hakkı ve süresi varsa bu süreyi kaçırmayın.',
+    advice: 'If there is a right to opt out of arbitration, do not miss the deadline.',
   },
   liability_limitation: {
-    label: 'Sorumluluk sınırlaması',
+    label: 'Limitation of liability',
     weight: 2,
-    advice: 'Hizmette bir kayıp yaşarsanız şirketin sorumluluğunun sınırlı olabileceğini hesaba katın.',
+    advice: 'Keep in mind that the company\'s liability may be limited if you suffer a loss.',
   },
   content_license: {
-    label: 'İçeriğinize geniş lisans',
+    label: 'Broad license to your content',
     weight: 3,
-    advice: 'Paylaştığınız içerik üzerinde şirkete geniş kullanım hakkı tanıyorsunuz; hassas içerik yüklemeyin.',
+    advice: 'You give the company broad rights over the content you share; do not upload sensitive content.',
   },
   data_sharing: {
-    label: 'Veri paylaşımı / reklam',
+    label: 'Data sharing / ads',
     weight: 3,
-    advice: 'Gizlilik ayarlarından kişiselleştirilmiş reklam ve veri paylaşımı seçeneklerini gözden geçirin.',
+    advice: 'Review the personalized ads and data sharing options in your privacy settings.',
   },
   ai_training: {
-    label: 'Yapay zekâ eğitiminde kullanım',
+    label: 'Use for AI training',
     weight: 3,
-    advice: 'Varsa içeriklerinizin yapay zekâ eğitiminde kullanılmasını engelleyen ayarı arayın.',
+    advice: 'Look for a setting that stops your content from being used for AI training.',
   },
   indemnification: {
-    label: 'Tazmin yükümlülüğü',
+    label: 'Indemnification',
     weight: 2,
-    advice: 'Kural ihlali halinde şirketin uğradığı zararı ve avukatlık masraflarını üstlenebileceğinizi bilin.',
+    advice: 'Be aware that if you break the rules, you may have to cover the company\'s losses and legal fees.',
   },
   jurisdiction: {
-    label: 'Yabancı yargı yeri / hukuk',
+    label: 'Foreign jurisdiction / law',
     weight: 1,
-    advice: 'Uyuşmazlıkta hangi ülkenin hukukunun ve mahkemesinin yetkili olduğuna dikkat edin.',
+    advice: 'Check which country\'s law and courts apply to a dispute.',
   },
   other: {
-    label: 'Diğer',
+    label: 'Other',
     weight: 1,
-    advice: 'Maddeyi orijinal metinden dikkatle okuyun.',
+    advice: 'Read the clause carefully in the original text.',
   },
 };
 
 export const CATEGORY_KEYS = Object.keys(CATEGORIES);
 export const SEVERITIES = ['low', 'medium', 'high'];
-export const SEVERITY_LABELS = { low: 'Düşük', medium: 'Orta', high: 'Yüksek' };
+export const SEVERITY_LABELS = { low: 'Low', medium: 'Medium', high: 'High' };
 export const SEVERITY_MULT = { low: 1, medium: 2, high: 3 };

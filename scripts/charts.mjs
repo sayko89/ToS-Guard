@@ -1,6 +1,7 @@
-// README grafikleri: eval/results/rules.json ve src/core/score.js'ten SVG üretir (elle sayı yazılmaz).
-// Kullanım: npm run charts  → docs/charts/<ad>-<dil>-<tema>.svg
+// README charts: drawn as SVG from eval/results/rules.json and src/core/score.js, so no number is typed by hand.
+// Usage: npm run charts  → docs/charts/<name>-<theme>.svg
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { CATEGORIES } from '../src/core/taxonomy.js';
 import { computeScore, K } from '../src/core/score.js';
 
 const OUT = new URL('../docs/charts/', import.meta.url);
@@ -18,15 +19,6 @@ const T = {
     catTitle: 'Rule baseline by category', catSub: 'Required clauses in five documents, 45 in total',
     curveTitle: 'How contributions become a score', curveSub: 'Score = 100 × (1 − e^(−total / 30))',
     ex: ['1 clause', '2 clauses', '3 clauses'],
-    cat: { auto_renewal: 'Automatic renewal', price_change: 'Unilateral price change', no_refund: 'No refunds', unilateral_change: 'Unilateral change of terms', termination: 'Unilateral account closure', arbitration_class_waiver: 'Arbitration / class waiver', liability_limitation: 'Limitation of liability', content_license: 'Broad license to your content', data_sharing: 'Data sharing / ads', ai_training: 'Use for AI training', indemnification: 'Indemnification', jurisdiction: 'Foreign jurisdiction / law' },
-  },
-  tr: {
-    caught: 'Yakalanan', missed: 'Kaçırılan', fa: 'Yanlış alarm', total: 'Toplam ağırlıklı katkı', high: 'Yüksek risk (60+)', mid: 'Orta risk (30+)',
-    docsTitle: 'Belgelere göre kural baseline\'ı', docsSub: 'Zorunlu maddeler ve aynı ölçekte yanlış alarmlar',
-    catTitle: 'Kategorilere göre kural baseline\'ı', catSub: 'Beş belgedeki zorunlu maddeler, toplam 45',
-    curveTitle: 'Katkılar skora nasıl dönüşüyor?', curveSub: 'Skor = 100 × (1 − e^(−toplam / 30))',
-    ex: ['1 madde', '2 madde', '3 madde'],
-    cat: { auto_renewal: 'Otomatik yenileme', price_change: 'Tek taraflı fiyat değişikliği', no_refund: 'İade yapılmaması', unilateral_change: 'Şartları tek taraflı değiştirme', termination: 'Hesabı tek taraflı kapatma', arbitration_class_waiver: 'Tahkim / toplu dava feragati', liability_limitation: 'Sorumluluk sınırlaması', content_license: 'İçeriğinize geniş lisans', data_sharing: 'Veri paylaşımı / reklam', ai_training: 'Yapay zekâ eğitiminde kullanım', indemnification: 'Tazmin yükümlülüğü', jurisdiction: 'Yabancı yargı yeri / hukuk' },
   },
 };
 const NAMES = { instagram: 'Instagram', linkedin: 'LinkedIn', reddit: 'Reddit', spotify: 'Spotify', twitch: 'Twitch' };
@@ -36,7 +28,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const text = (x, y, s, fill, o = '') => `<text x="${x}" y="${y}" fill="${fill}" ${o}>${esc(s)}</text>`;
 const END = 'text-anchor="end"';
 const MID = 'text-anchor="middle"';
-// Sol kenarı düz, sağ ucu isteğe bağlı 4px yuvarlak çubuk
+// Bar with a square left edge and an optional 4px rounded right end
 const bar = (x, y, w, h, fill, round) => {
   const r = round ? 4 : 0;
   return `<path d="M${x},${y}h${w - r}${r ? `q${r},0 ${r},${r}v${h - 2 * r}q0,${r} -${r},${r}` : `v${h}`}h${r - w}z" fill="${fill}"/>`;
@@ -57,7 +49,7 @@ const legend = (c, items) => {
     return s;
   }).join('');
 };
-// Yığılmış yakalanan | kaçırılan çubuğu; değerler segmentin içinde
+// Stacked caught | missed bar with the values inside the segments
 const stack = (x0, y, h, px, caught, missed, c) => {
   let s = '';
   const w1 = caught * px;
@@ -87,10 +79,10 @@ for (const r of results) {
 const cats = Object.entries(byCat).sort(([, a], [, b]) => b[0] + b[1] - a[0] - a[1] || b[0] - a[0]);
 function categories(c, t) {
   const px = 50, x0 = 250, y0 = 98, step = 30;
-  return legend(c, [[t.caught, c.a], [t.missed, c.b]]) + cats.map(([k, [a, b]], i) => text(x0 - 12, y0 + i * step + 15, t.cat[k], c.ink, END) + stack(x0, y0 + i * step, 20, px, a, b, c)).join('');
+  return legend(c, [[t.caught, c.a], [t.missed, c.b]]) + cats.map(([k, [a, b]], i) => text(x0 - 12, y0 + i * step + 15, CATEGORIES[k].label, c.ink, END) + stack(x0, y0 + i * step, 20, px, a, b, c)).join('');
 }
 
-// Örnek: her biri yüksek şiddetli, alıntısı doğrulanmış maddeler
+// Example: high-severity clauses with verified quotes
 const EX = ['auto_renewal', 'arbitration_class_waiver', 'no_refund'].map((category) => ({ category, severity: 'high', verification: 'exact' }));
 const examples = EX.map((_, i) => {
   const r = computeScore(EX.slice(0, i + 1));
@@ -114,9 +106,9 @@ function curve(c, t) {
   return s;
 }
 
-for (const [lang, t] of Object.entries(T)) {
+for (const t of Object.values(T)) {
   for (const [mode, c] of Object.entries(THEMES)) {
-    const save = (name, svg) => writeFileSync(new URL(`${name}-${lang}-${mode}.svg`, OUT), svg);
+    const save = (name, svg) => writeFileSync(new URL(`${name}-${mode}.svg`, OUT), svg);
     save('documents', frame(330, c, t.docsTitle, t.docsSub, docs(c, t)));
     save('categories', frame(98 + cats.length * 30 + 12, c, t.catTitle, t.catSub, categories(c, t)));
     save('score', frame(392, c, t.curveTitle, t.curveSub, curve(c, t)));

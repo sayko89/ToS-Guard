@@ -22,12 +22,12 @@ $('f').addEventListener('submit', async (e) => {
     // Yalnızca seçilen LLM adresine erişim izni iste (en az yetki ilkesi).
     const granted = await chrome.permissions.request({ origins: [originPattern(s.baseURL)] });
     if (!granted) {
-      status.textContent = 'Bu adrese erişim izni verilmedi; analiz çalışmayacak.';
+      status.textContent = 'Access to this address was not granted; the analysis will not work.';
       return;
     }
     await saveSettings(s);
-    status.textContent = 'Kaydedildi ✓';
+    status.textContent = 'Saved ✓';
   } catch (err) {
-    status.textContent = 'Hata: ' + err.message;
+    status.textContent = 'Error: ' + err.message;
   }
 });

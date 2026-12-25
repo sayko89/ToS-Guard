@@ -4,7 +4,7 @@ describe('ToS Guard demo', () => {
   it('mutlu yol → enjeksiyon → belirsizlik', () => {
     // ── 1. MUTLU YOL ────────────────────────────────────────────────
     cy.openHarness('pages/akis-abonelik.html');
-    cy.get('[data-cy=disclaimer]').should('be.visible').and('contain', 'hukuki tavsiye değildir');
+    cy.get('[data-cy=disclaimer]').should('be.visible').and('contain', 'not legal advice');
     cy.beat();
     cy.analyze();
     cy.get('[data-cy=score-value]').invoke('text').then((t) => expect(+t).to.be.within(1, 100));
@@ -18,7 +18,7 @@ describe('ToS Guard demo', () => {
       });
     });
     cy.beat(1500);
-    cy.get('[data-cy=clause]').first().contains('Sayfada göster').click();
+    cy.get('[data-cy=clause]').first().contains('Show on page').click();
     cy.get('[data-cy=site]').its('0.contentWindow.CSS.highlights').invoke('has', 'tos-guard').should('eq', true);
     cy.beat(2000);
     cy.get('[data-cy=recommendations]').scrollIntoView().should('be.visible');
@@ -26,7 +26,7 @@ describe('ToS Guard demo', () => {
 
     // ── 2. GİZLİ TALİMAT İÇEREN SAYFA ───────────────────────────────
     cy.get('[data-cy=page-select]').select('pages/akis-injection.html');
-    cy.get('[data-cy=context]').should('contain', 'enjeksiyon testi');
+    cy.get('[data-cy=context]').should('contain', 'injection test');
     cy.analyze();
     cy.get('[data-cy=note-injection]').should('be.visible');
     cy.beat(1500);
@@ -39,10 +39,10 @@ describe('ToS Guard demo', () => {
 
     // ── 3. BELİRSİZLİK ANI ──────────────────────────────────────────
     cy.get('[data-cy=page-select]').select('pages/kampanya-belirsiz.html');
-    cy.get('[data-cy=context]').should('contain', 'Kampanya');
+    cy.get('[data-cy=context]').should('contain', 'Campaign');
     cy.analyze();
-    cy.get('[data-cy=reliability]').should('contain', 'Düşük');
-    cy.get('[data-cy=note-coverage]').should('contain', 'çok az metin');
+    cy.get('[data-cy=reliability]').should('contain', 'Low');
+    cy.get('[data-cy=note-coverage]').should('contain', 'Very little text');
     cy.beat(1500);
     cy.get('body').then(($b) => {
       // Mock modda belirsiz maddeler kesin oluşur; canlı modelde model kararına bağlıdır.

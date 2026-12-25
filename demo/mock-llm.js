@@ -6,7 +6,7 @@
 import { ruleScan } from '../src/core/rules.js';
 import { CATEGORIES } from '../src/core/taxonomy.js';
 
-const VAGUE = /(uygun gördüğü|söz konusu olabilir|farklı uygulamalar|bilgilendirilmeyi kabul)/i;
+const VAGUE = /(company sees fit|different practices may apply|agree to be informed)/i;
 
 export function mockLLMResponse(requestBody) {
   const user = requestBody.messages.at(-1).content;
@@ -25,7 +25,7 @@ export function mockLLMResponse(requestBody) {
       quote: h.quote.slice(0, 400),
       category: h.category,
       severity: w >= 3 ? 'high' : w === 2 ? 'medium' : 'low',
-      explanation_tr: `[MOCK] Bu cümle "${CATEGORIES[h.category].label}" türünde bir hüküm içeriyor.`,
+      explanation: `[MOCK] This sentence contains a clause of the type "${CATEGORIES[h.category].label}".`,
       confidence: 0.85,
     });
   }
@@ -34,10 +34,10 @@ export function mockLLMResponse(requestBody) {
     clauses.push({
       paragraph_id: id,
       // bilerek küçük bir sapma: model metni birebir kopyalamamış gibi
-      quote: p.replace('durumlarda', 'hallerde').replace(/\.$/, ''),
-      category: /bilgilendiril/.test(p) ? 'data_sharing' : 'unilateral_change',
+      quote: p.replace('in cases', 'in situations').replace(/\.$/, ''),
+      category: /be informed/.test(p) ? 'data_sharing' : 'unilateral_change',
       severity: 'medium',
-      explanation_tr: '[MOCK] Muğlak bir ifade; şirketin koşulları değiştirebileceği anlamına gelebilir ama net değil.',
+      explanation: '[MOCK] A vague statement; it may mean the company can change the terms, but it is not clear.',
       confidence: 0.45,
     });
   });

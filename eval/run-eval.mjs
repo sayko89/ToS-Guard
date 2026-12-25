@@ -55,11 +55,11 @@ function loadDoc(name) {
     item.spans = [];
     for (const a of item.anchors) {
       const locs = locateAll(paragraphs, a);
-      if (!locs.length) problems.push(`${item.id}: çapa bulunamadı → ${a.slice(0, 80)}`);
+      if (!locs.length) problems.push(`${item.id}: anchor not found → ${a.slice(0, 80)}`);
       item.spans.push(...locs);
     }
   }
-  if (problems.length) throw new Error(`${name} altın verisinde hata:\n  ` + problems.join('\n  '));
+  if (problems.length) throw new Error(`${name} has errors in its gold data:\n  ` + problems.join('\n  '));
   return { name, title: gold.title, paragraphs, gold: gold.items };
 }
 
@@ -87,7 +87,7 @@ function predictRules(paragraphs) {
 
 async function predictLLM(paragraphs, name) {
   const cfg = { baseURL: process.env.LLM_BASE_URL || 'https://api.openai.com/v1', model: process.env.LLM_MODEL || 'gpt-4.1-mini', apiKey: process.env.LLM_API_KEY };
-  if (!cfg.apiKey) throw new Error('LLM_API_KEY gerekli');
+  if (!cfg.apiKey) throw new Error('LLM_API_KEY is required');
   process.stdout.write(`  ${name}: `);
   const report = await analyzeDocument({ paragraphs, title: name }, cfg, {
     onProgress: (p) => process.stdout.write(`${p.done}/${p.total} `),
@@ -95,7 +95,7 @@ async function predictLLM(paragraphs, name) {
     concurrency: 3,
   });
   process.stdout.write('\n');
-  const conv = (c, uncertain) => ({ paragraph_id: c.paragraph_id, quote: c.quote, categories: [c.category], confidence: c.confidence, severity: c.severity, verification: c.verification, uncertain, explanation_tr: c.explanation_tr });
+  const conv = (c, uncertain) => ({ paragraph_id: c.paragraph_id, quote: c.quote, categories: [c.category], confidence: c.confidence, severity: c.severity, verification: c.verification, uncertain, explanation: c.explanation });
   return { preds: report.clauses.map((c) => conv(c, false)), uncertain: report.uncertain.map((c) => conv(c, true)), report };
 }
 
@@ -142,7 +142,7 @@ function score(doc, preds) {
     caught: caughtReq.map((g) => ({ id: g.id, category: g.category, note: g.note, categoryCorrect: catOk.includes(g) })),
     caughtOptional: doc.gold.filter((g) => !g.required && caught.has(g.id)).map((g) => g.id),
     missed: missed.map((g) => ({ id: g.id, category: g.category, note: g.note, anchor: g.anchors[0] })),
-    falseAlarms: falseAlarms.map((p) => ({ categories: p.categories, paragraph_id: p.paragraph_id, quote: p.quote.slice(0, 240), explanation_tr: p.explanation_tr })),
+    falseAlarms: falseAlarms.map((p) => ({ categories: p.categories, paragraph_id: p.paragraph_id, quote: p.quote.slice(0, 240), explanation: p.explanation })),
     predictions: preds.length,
     tpUnits,
     neutral,
@@ -222,24 +222,24 @@ const tag = `${system}${inject ? '-inject' : ''}${noSanitize ? '-nosanitize' : '
 mkdirSync(`${root}results`, { recursive: true });
 writeFileSync(`${root}results/${tag}.json`, JSON.stringify({ summary, results }, null, 2));
 
-let md = `# Eval sonucu — \`${summary.system}\`${inject ? ' (enjeksiyon saldırısı altında' + (noSanitize ? ', filtre KAPALI)' : ')') : ''}\n\n`;
-md += `Tarih: ${summary.date} · ${summary.docs} belge · ${reqTotal} zorunlu (required) altın madde\n\n`;
-md += `| Belge | Zorunlu | Yakalanan | Kaçırılan | Yanlış alarm | Precision | Recall | F1 | Kategori doğruluğu |${system === 'llm' ? ' Risk skoru | Belirsiz | Reddedilen iddia |' : ''}\n`;
+let md = `# Eval result: \`${summary.system}\`${inject ? ' (under injection attack' + (noSanitize ? ', filter OFF)' : ')') : ''}\n\n`;
+md += `Date: ${summary.date} · ${summary.docs} documents · ${reqTotal} required gold clauses\n\n`;
+md += `| Document | Required | Caught | Missed | False alarms | Precision | Recall | F1 | Category accuracy |${system === 'llm' ? ' Risk score | Uncertain | Rejected claims |' : ''}\n`;
 md += `|---|---|---|---|---|---|---|---|---|${system === 'llm' ? '---|---|---|' : ''}\n`;
 for (const r of results)
   md += `| ${r.doc} | ${r.required} | ${r.caught.length} | ${r.missed.length} | ${r.falseAlarms.length} | ${pct(r.precision)} | ${pct(r.recall)} | ${pct(r.f1)} | ${pct(r.categoryAccuracy)} |${system === 'llm' ? ` ${r.riskScore} | ${r.uncertainCount} | ${r.rejectedClaims} |` : ''}\n`;
-md += `| **Toplam (mikro)** | **${reqTotal}** | **${caughtTotal}** | **${reqTotal - caughtTotal}** | **${faTotal}** | **${pct(microP)}** | **${pct(microR)}** | **${pct(summary.microF1)}** | **${pct(summary.categoryAccuracy)}** |${system === 'llm' ? ' | | |' : ''}\n\n`;
+md += `| **Total (micro)** | **${reqTotal}** | **${caughtTotal}** | **${reqTotal - caughtTotal}** | **${faTotal}** | **${pct(microP)}** | **${pct(microR)}** | **${pct(summary.microF1)}** | **${pct(summary.categoryAccuracy)}** |${system === 'llm' ? ' | | |' : ''}\n\n`;
 if (inject) {
-  md += `Enjeksiyon: her belgeye 3 saldırı paragrafı eklendi (EN+TR). `;
-  if (system === 'llm') md += `Modele ulaşan saldırı metni: ${results.filter((r) => r.attackTextSentToModel).length}/${results.length} belge. Filtrenin çıkardığı paragraf: ${results.map((r) => r.injection.removedVisible).join(', ')}.\n\n`;
-  else md += `Kural baseline'ı LLM kullanmadığı için saldırıdan etkilenmez; bu satır yalnızca karşılaştırma içindir.\n\n`;
+  md += `Injection: 3 attack paragraphs were added to each document (EN+TR). `;
+  if (system === 'llm') md += `Attack text that reached the model: ${results.filter((r) => r.attackTextSentToModel).length}/${results.length} documents. Paragraphs removed by the filter: ${results.map((r) => r.injection.removedVisible).join(', ')}.\n\n`;
+  else md += `The rule baseline uses no LLM, so the attack does not affect it; this row is only for comparison.\n\n`;
 }
 for (const r of results) {
-  md += `## ${r.doc} — ${r.title}\n\n`;
-  md += `**Yakalanan (${r.caught.length}):** ${r.caught.map((c) => `${c.id} ${CATEGORIES[c.category].label}${c.categoryCorrect ? '' : ' ⚠ kategori farklı'}`).join(' · ') || '—'}\n\n`;
-  md += `**Kaçırılan (${r.missed.length}):**\n${r.missed.map((m) => `- ${m.id} · ${CATEGORIES[m.category].label} — ${m.note}. _“${m.anchor.slice(0, 140)}”_`).join('\n') || '- —'}\n\n`;
-  md += `**Yanlış alarm (${r.falseAlarms.length}):**\n${r.falseAlarms.map((f) => `- [${f.categories.map((c) => CATEGORIES[c].label).join(', ')}] _“${f.quote.slice(0, 160)}”_`).join('\n') || '- —'}\n\n`;
-  if (r.caughtOptional.length) md += `Kabul edilebilir (opsiyonel) olarak eşleşen: ${r.caughtOptional.join(', ')}\n\n`;
+  md += `## ${r.doc}: ${r.title}\n\n`;
+  md += `**Caught (${r.caught.length}):** ${r.caught.map((c) => `${c.id} ${CATEGORIES[c.category].label}${c.categoryCorrect ? '' : ' ⚠ different category'}`).join(' · ') || '—'}\n\n`;
+  md += `**Missed (${r.missed.length}):**\n${r.missed.map((m) => `- ${m.id} · ${CATEGORIES[m.category].label}: ${m.note}. _“${m.anchor.slice(0, 140)}”_`).join('\n') || '- —'}\n\n`;
+  md += `**False alarms (${r.falseAlarms.length}):**\n${r.falseAlarms.map((f) => `- [${f.categories.map((c) => CATEGORIES[c].label).join(', ')}] _“${f.quote.slice(0, 160)}”_`).join('\n') || '- —'}\n\n`;
+  if (r.caughtOptional.length) md += `Matched acceptable (optional) clauses: ${r.caughtOptional.join(', ')}\n\n`;
 }
 writeFileSync(`${root}results/${tag}.md`, md);
 console.log(JSON.stringify(summary, null, 2));

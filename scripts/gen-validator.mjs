@@ -15,10 +15,10 @@ const code = standaloneCode(ajv, { validateResponse: 'response', validateClause:
   'require("ajv/dist/runtime/ucs2length").default',
   UCS2,
 );
-if (/require\(/.test(code)) throw new Error('üretilen kodda require() kaldı');
+if (/require\(/.test(code)) throw new Error('require() left in the generated code');
 mkdirSync(new URL('../src/core/generated/', import.meta.url), { recursive: true });
 writeFileSync(
   new URL('../src/core/generated/validate-llm.js', import.meta.url),
-  '// OTOMATİK ÜRETİLDİ — elle düzenlemeyin. Kaynak: src/core/schema.js, üretici: scripts/gen-validator.mjs\n' + code,
+  '// GENERATED, do not edit by hand. Source: src/core/schema.js, generator: scripts/gen-validator.mjs\n' + code,
 );
 console.log('validator generated');

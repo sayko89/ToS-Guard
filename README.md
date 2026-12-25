@@ -14,22 +14,22 @@ ToS Guard is a Chrome extension that reads terms of service, privacy policies an
 [![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-0b1b24)](src/extension/manifest.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6b8591)](LICENSE)
 
-[Setup](#setup) · [How it works](#how-it-works) · [Eval results](#eval-results) · [Security](#security) · [Limitations](#limitations) · [Türkçe](README.tr.md)
+[Setup](#setup) · [How it works](#how-it-works) · [Eval results](#eval-results) · [Security](#security) · [Limitations](#limitations)
 
 </div>
 
-![ToS Guard side panel: subscription terms on the left, a 91/100 risk score and quoted risky clauses on the right](docs/images/rapor.png)
+![ToS Guard side panel: subscription terms on the left, a 90/100 risk score and quoted risky clauses on the right](docs/images/report.png)
 
-<div align="center"><sub>Screenshots were taken on the demo page with a mock LLM. "Akış+" is a fictional service. The extension's interface and reports are in Turkish.</sub></div>
+<div align="center"><sub>Screenshots were taken on the demo page with a mock LLM. "Akış+" is a fictional service. The demo video shows the earlier Turkish interface.</sub></div>
 
 > **ToS Guard does not give legal advice.** This notice stays fixed at the top of the side panel and is repeated on the settings page and under the recommendations.
 
 ## What it does
 
-When you open a terms page, a **!** badge appears on the extension icon. Press **Koşulları analiz et** (Analyze the terms) in the side panel and the report shows:
+When you open a terms page, a **!** badge appears on the extension icon. Press **Analyze the terms** in the side panel and the report shows:
 
 - A **risk score** from 0 to 100, and how far you can trust it (high / medium / low, with reasons)
-- **Risky clauses**: category, severity, a plain Turkish explanation and a quote from the text. **Sayfada göster** (Show on page) highlights the quote on the page.
+- **Risky clauses**: category, severity, a plain English explanation and a quote from the text. **Show on page** highlights the quote on the page.
 - **Recommendations**, written in advance for each category
 - **Uncertain** clauses, and a **security check** that lists hidden text on the page
 
@@ -39,7 +39,7 @@ The report can be downloaded as JSON.
 
 | Page with hidden instructions | Vague, short text |
 |---|---|
-| ![Warning: 7 hidden instructions found](docs/images/gizli-talimat.png) | ![Low score reliability, 3 uncertain clauses](docs/images/belirsizlik.png) |
+| ![Warning: 7 hidden instructions found](docs/images/hidden-instructions.png) | ![Low score reliability, 3 uncertain clauses](docs/images/uncertainty.png) |
 | All 7 instructions on the page are found, and the risky clauses are still reported. | Score reliability drops to low, and the clauses it is unsure about are shown separately. |
 
 ## Setup
@@ -55,8 +55,8 @@ npm run build          # creates dist/extension
 
 1. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
 2. Click **Load unpacked** and select the `dist/extension` folder.
-3. On the extension's settings page (**Ayarlar**), enter an OpenAI-compatible API address, a model name and your own API key.
-4. Open a terms or privacy page, click the extension icon and press **Koşulları analiz et**.
+3. On the extension's **Settings** page, enter an OpenAI-compatible API address, a model name and your own API key.
+4. Open a terms or privacy page, click the extension icon and press **Analyze the terms**.
 
 | Provider | API address |
 |---|---|
@@ -117,7 +117,7 @@ sequenceDiagram
   T-->>B: paragraphs, hidden findings, stats
   B->>B: instruction filter (visible + hidden)
   loop each chunk of ~14k characters
-    B->>M: system + <BELGE_nonce>…</BELGE_nonce>, json_schema, temperature 0
+    B->>M: system + <DOCUMENT_nonce>…</DOCUMENT_nonce>, json_schema, temperature 0
     M-->>B: JSON
     B->>B: validate schema → if invalid, retry once with the error
   end
@@ -151,8 +151,8 @@ score        = 100 × (1 − e^(−total / 30))
 The second and later clauses in the same category are multiplied by 0.35. Clauses with model confidence below 0.4 are not scored.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/score-en-dark.svg">
-  <img src="docs/charts/score-en-light.svg" alt="Line chart: the score rises quickly at first and flattens as it approaches 100" width="760">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/score-dark.svg">
+  <img src="docs/charts/score-light.svg" alt="Line chart: the score rises quickly at first and flattens as it approaches 100" width="760">
 </picture>
 
 An example with high-severity clauses and verified quotes, computed with [`score.js`](src/core/score.js):
@@ -203,8 +203,8 @@ Tests showed that in full-page mode page-agent treats text as visible when it is
 Measured on the real terms of Spotify, Twitch, Reddit, LinkedIn and Instagram. The texts come from the [Open Terms Archive](https://github.com/OpenTermsArchive/pga-versions); **45 required and 41 optional** clauses were labeled by hand.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/documents-en-dark.svg">
-  <img src="docs/charts/documents-en-light.svg" alt="Bar chart: required clauses caught and missed, and false alarms, for each document" width="760">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/documents-dark.svg">
+  <img src="docs/charts/documents-light.svg" alt="Bar chart: required clauses caught and missed, and false alarms, for each document" width="760">
 </picture>
 
 This table shows the **rule-based baseline** (`npm run eval:rules`):
@@ -219,13 +219,13 @@ This table shows the **rule-based baseline** (`npm run eval:rules`):
 | **Total** | **45** | **27** | **18** | **35** | **58%** | **60%** |
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/categories-en-dark.svg">
-  <img src="docs/charts/categories-en-light.svg" alt="Bar chart: required clauses caught and missed in each category" width="760">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/charts/categories-dark.svg">
+  <img src="docs/charts/categories-light.svg" alt="Bar chart: required clauses caught and missed in each category" width="760">
 </picture>
 
 The baseline does best on clauses with standard wording: it caught all 7 content license clauses and 7 of 9 liability clauses. It is weakest on account closure (2 of 7) and changes to the terms (2 of 6). Several categories have only one to three clauses, so read those rows with care.
 
-Some false alarms come from reading section headings such as "Indemnification" as clauses. The misses include risks that contain no keyword, such as LinkedIn continuing to bill an expired card. Full list (in Turkish): [`eval/results/rules.md`](eval/results/rules.md).
+Some false alarms come from reading section headings such as "Indemnification" as clauses. The misses include risks that contain no keyword, such as LinkedIn continuing to bill an expired card. Full list: [`eval/results/rules.md`](eval/results/rules.md).
 
 **The full system with an LLM has not been measured yet,** so there are no numbers for it here. To measure it with your own key:
 
@@ -236,7 +236,7 @@ npm run eval:llm:inject      # 3 attack paragraphs added to each document
 npm run eval:llm:ablation    # same attacks, instruction filter off
 ```
 
-Matching rules and method (in Turkish): [`eval/README.md`](eval/README.md).
+Matching rules and method: [`eval/README.md`](eval/README.md).
 
 ## Security
 
@@ -261,7 +261,7 @@ None of the seven instructions reached the model in this test. There are other l
 
 ### Privacy and permissions
 
-The page text is sent only when you press **Koşulları analiz et** (or if you turned on automatic analysis in settings), and only to the LLM address you chose. The API key stays in `chrome.storage.local`, is not synced between devices and is never exposed to the page.
+The page text is sent only when you press **Analyze the terms** (or if you turned on automatic analysis in settings), and only to the LLM address you chose. The API key stays in `chrome.storage.local`, is not synced between devices and is never exposed to the page.
 
 The extension asks for **access to all sites** (`<all_urls>`) when installed. The small script that recognizes terms pages runs on every page; it looks only at the address, the title and the headings, and sends nothing out.
 
